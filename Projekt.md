@@ -318,7 +318,39 @@ pytest tests/services/test_servicedefinitions_crud.py -v -s
 - [ ] Dokončit README
 - [ ] Připravit obhajobu své části
 
-Update test:
+
+---
+
+## 8. GQL testování v GraphiQL
+
+Endpoint: **http://localhost:33008/gql**
+
+Před každým testem je potřeba platný JWT token v hlavičce (záložka **Headers** v GraphiQL):
+```json
+{ "Authorization": "Bearer <token z cookie authorization na localhost:33001>" }
+```
+
+> **`lastchange` je volitelné.** Pokud ho do proměnných nezadáš, server automaticky použije aktuální hodnotu z DB (přeskočí optimistic locking). Pokud ho zadáš, musí přesně odpovídat hodnotě v DB, jinak mutace vrátí chybu.
+
+---
+
+### PersonalData
+
+**Query – načtení záznamu (získání aktuálního lastchange):**
+```graphql
+query {
+  personalDataById(id: "4d5e6f7a-8b9c-0d1e-2f3a-4b5c6d7e8f90") {
+    id
+    lastchange
+    note
+    citizenship
+    birthPlace
+  }
+}
+```
+
+**Mutation – update:**
+```graphql
 mutation ($input: PersonalDataUpdateGQLModel!) {
   personalDataUpdate(personalData: $input) {
     __typename
@@ -337,27 +369,63 @@ mutation ($input: PersonalDataUpdateGQLModel!) {
     }
   }
 }
-
+```
+```json
 {
   "input": {
     "id": "4d5e6f7a-8b9c-0d1e-2f3a-4b5c6d7e8f90",
-    "lastchange": "2026-12-03T07:42:20.768851",
     "note": "Jan Novák (test update)"
   }
 }
+```
 
-Update test:
-mutation ($input: PersonalDataUpdateGQLModel!) {
-  personalDataUpdate(personalData: $input) {
+**Očekávaný výsledek:**
+```json
+{
+  "data": {
+    "personalDataUpdate": {
+      "__typename": "PersonalDataGQLModel",
+      "id": "4d5e6f7a-8b9c-0d1e-2f3a-4b5c6d7e8f90",
+      "note": "Jan Novák (test update)",
+      "citizenship": "CZ",
+      "birthPlace": "Praha"
+    }
+  }
+}
+```
+
+---
+
+### Education
+
+**Query – načtení záznamu:**
+```graphql
+query {
+  educationById(id: "ad1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d") {
+    id
+    lastchange
+    institutionName
+    studyProgram
+    degree
+    graduated
+  }
+}
+```
+
+**Mutation – update:**
+```graphql
+mutation ($input: EducationUpdateGQLModel!) {
+  educationUpdate(education: $input) {
     __typename
-    ... on PersonalDataGQLModel {
+    ... on EducationGQLModel {
       id
       lastchange
-      note
-      citizenship
-      birthPlace
+      institutionName
+      studyProgram
+      degree
+      graduated
     }
-    ... on PersonalDataGQLModelUpdateError {
+    ... on EducationGQLModelUpdateError {
       msg
       code
       location
@@ -365,11 +433,59 @@ mutation ($input: PersonalDataUpdateGQLModel!) {
     }
   }
 }
-
+```
+```json
 {
   "input": {
-    "id": "4d5e6f7a-8b9c-0d1e-2f3a-4b5c6d7e8f90",
-    "lastchange": "2026-12-03T07:42:20.768851",
-    "note": "Jan Novák (test update)"
+    "id": "ad1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d",
+    "studyProgram": "Softwarové inženýrství (test update)"
   }
 }
+```
+
+---
+
+### Certificates
+
+**Query – načtení záznamu:**
+```graphql
+query {
+  certificateById(id: "d60e1f2a-3b4c-5d6e-7f80-91a2b3c4d5e6") {
+    id
+    lastchange
+    issueDate
+    expirationDate
+    isValid
+  }
+}
+```
+
+**Mutation – update:**
+```graphql
+mutation ($input: CertificateUpdateGQLModel!) {
+  certificateUpdate(certificate: $input) {
+    __typename
+    ... on CertificateGQLModel {
+      id
+      lastchange
+      issueDate
+      expirationDate
+      isValid
+    }
+    ... on CertificateGQLModelUpdateError {
+      msg
+      code
+      location
+      failed
+    }
+  }
+}
+```
+```json
+{
+  "input": {
+    "id": "d60e1f2a-3b4c-5d6e-7f80-91a2b3c4d5e6",
+    "isValid": true
+  }
+}
+```

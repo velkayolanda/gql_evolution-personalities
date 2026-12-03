@@ -110,7 +110,7 @@ class PersonalDataInsertGQLModel(InputModelMixin):
 @strawberry.input(description='Input for updating a PersonalData record')
 class PersonalDataUpdateGQLModel:
     id: IDType = strawberry.field(description='Id of the record to update')
-    lastchange: datetime.datetime = strawberry.field(description='Optimistic locking timestamp')
+    lastchange: typing.Optional[datetime.datetime] = strawberry.field(description='Optimistic locking timestamp; if omitted the server uses the current DB value', default=None)
     birth_number: typing.Optional[str] = strawberry.field(description='Birth number – sensitive', default=strawberry.UNSET)
     birth_date: typing.Optional[datetime.date] = strawberry.field(description='Date of birth', default=strawberry.UNSET)
     birth_place: typing.Optional[str] = strawberry.field(description='Place of birth', default=strawberry.UNSET)

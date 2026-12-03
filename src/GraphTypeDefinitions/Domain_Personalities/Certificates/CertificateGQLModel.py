@@ -91,7 +91,7 @@ class CertificateInsertGQLModel(InputModelMixin):
 @strawberry.input(description='Input for updating a user certificate record')
 class CertificateUpdateGQLModel:
     id: IDType = strawberry.field(description='Id of the record to update')
-    lastchange: datetime.datetime = strawberry.field(description='Optimistic locking timestamp')
+    lastchange: typing.Optional[datetime.datetime] = strawberry.field(description='Optimistic locking timestamp; if omitted the server uses the current DB value', default=None)
     issue_date: typing.Optional[datetime.date] = strawberry.field(description='Issue date', default=strawberry.UNSET)
     expiration_date: typing.Optional[datetime.date] = strawberry.field(description='Expiration date', default=strawberry.UNSET)
     is_valid: typing.Optional[bool] = strawberry.field(description='Whether the certificate is valid', default=strawberry.UNSET)
