@@ -99,6 +99,10 @@ class BaseService(typing.Generic[T]):
     async def Update(cls, ctx, entity, extraValues=None) -> typing.Any:
         extraValues = extraValues or {}
         loader = await cls.getLoader(ctx)
+        if getattr(entity, 'lastchange', None) is None:
+            current = await loader.load(entity.id)
+            if current is not None:
+                entity.lastchange = current.lastchange
         return await loader.update(entity=entity, extraValues=extraValues)
 
     @classmethod
@@ -111,6 +115,12 @@ class BaseService(typing.Generic[T]):
         result = None
         try:
             result = await coroutine
+            if result is None:
+                return await cls.call_error_callback(
+                    Error,
+                    msg="Record not found or optimistic lock mismatch (lastchange)",
+                    code='record-not-found',
+                )
             return await cls.call_callback(OK, result)
 
         except sqlalchemy.exc.SQLAlchemyError as e:

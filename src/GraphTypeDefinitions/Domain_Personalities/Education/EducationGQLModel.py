@@ -109,7 +109,7 @@ class EducationInsertGQLModel(InputModelMixin):
 @strawberry.input(description='Input for updating an Education record')
 class EducationUpdateGQLModel:
     id: IDType = strawberry.field(description='Id of the record to update')
-    lastchange: datetime.datetime = strawberry.field(description='Optimistic locking timestamp')
+    lastchange: typing.Optional[datetime.datetime] = strawberry.field(description='Optimistic locking timestamp; if omitted the server uses the current DB value', default=None)
     institution_name: typing.Optional[str] = strawberry.field(description='Name of the school or institution', default=strawberry.UNSET)
     study_program: typing.Optional[str] = strawberry.field(description='Study programme or field of study', default=strawberry.UNSET)
     degree: typing.Optional[str] = strawberry.field(description='Academic degree or qualification', default=strawberry.UNSET)
