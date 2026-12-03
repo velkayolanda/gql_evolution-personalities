@@ -3,6 +3,10 @@ import typing
 
 import strawberry
 from uoishelpers.gqlpermissions import OnlyForAuthentized
+from uoishelpers.gqlpermissions.LoadDataExtension import LoadDataExtension
+from uoishelpers.gqlpermissions.RbacProviderExtension import RbacProviderExtension
+from uoishelpers.gqlpermissions.UserAccessControlExtension import UserAccessControlExtension
+from uoishelpers.gqlpermissions.UserRoleProviderExtension import UserRoleProviderExtension
 from uoishelpers.resolvers import (
     DeleteError,
     InsertError,
@@ -128,10 +132,17 @@ class PersonalDataMutation:
     @strawberry.mutation(
         description='Create a new PersonalData record',
         permission_classes=[OnlyForAuthentized],
+        extensions=[
+            UserAccessControlExtension[InsertError, PersonalDataGQLModel](roles=['administrátor', 'studijní administrátor', 'zpracovatel gdpr']),
+            UserRoleProviderExtension[InsertError, PersonalDataGQLModel](),
+            RbacProviderExtension[InsertError, PersonalDataGQLModel](),
+            LoadDataExtension[InsertError, PersonalDataGQLModel](getLoader=PersonalDataGQLModel.getLoader, primary_key_name='user_id'),
+        ],
     )
     async def personal_data_insert(
-        self, info: ApplicationInfo, personal_data: PersonalDataInsertGQLModel
+        self, info: ApplicationInfo, personal_data: PersonalDataInsertGQLModel, db_row: typing.Any, rbacobject_id: IDType, user_roles: typing.List[dict]
     ) -> typing.Union[PersonalDataGQLModel, InsertError[PersonalDataGQLModel]]:
+        personal_data.rbacobject_id = rbacobject_id
         service = info.ServiceCtx.Services.PersonalDataService
         return await service.ExecuteServiceMethod(
             service.Create(ctx=info.ServiceCtx, entity=personal_data),
@@ -147,9 +158,15 @@ class PersonalDataMutation:
     @strawberry.mutation(
         description='Update an existing PersonalData record',
         permission_classes=[OnlyForAuthentized],
+        extensions=[
+            UserAccessControlExtension[UpdateError, PersonalDataGQLModel](roles=['administrátor', 'studijní administrátor', 'zpracovatel gdpr', 'já']),
+            UserRoleProviderExtension[UpdateError, PersonalDataGQLModel](),
+            RbacProviderExtension[UpdateError, PersonalDataGQLModel](),
+            LoadDataExtension[UpdateError, PersonalDataGQLModel](),
+        ],
     )
     async def personal_data_update(
-        self, info: ApplicationInfo, personal_data: PersonalDataUpdateGQLModel
+        self, info: ApplicationInfo, personal_data: PersonalDataUpdateGQLModel, db_row: typing.Any, rbacobject_id: IDType, user_roles: typing.List[dict]
     ) -> typing.Union[PersonalDataGQLModel, UpdateError[PersonalDataGQLModel]]:
         service = info.ServiceCtx.Services.PersonalDataService
         return await service.ExecuteServiceMethod(
@@ -159,6 +176,7 @@ class PersonalDataMutation:
                 code='665aecd2-16a4-4560-a828-e043ee61e001',
                 location='personal_data_update',
                 _input=personal_data,
+                _entity=PersonalDataGQLModel.from_dataclass(db_row),
             ),
             OK=PersonalDataGQLModel.from_dataclass,
         )
@@ -166,9 +184,15 @@ class PersonalDataMutation:
     @strawberry.mutation(
         description='Delete a PersonalData record',
         permission_classes=[OnlyForAuthentized],
+        extensions=[
+            UserAccessControlExtension[DeleteError, PersonalDataGQLModel](roles=['administrátor', 'zpracovatel gdpr']),
+            UserRoleProviderExtension[DeleteError, PersonalDataGQLModel](),
+            RbacProviderExtension[DeleteError, PersonalDataGQLModel](),
+            LoadDataExtension[DeleteError, PersonalDataGQLModel](),
+        ],
     )
     async def personal_data_delete(
-        self, info: ApplicationInfo, personal_data: PersonalDataDeleteGQLModel
+        self, info: ApplicationInfo, personal_data: PersonalDataDeleteGQLModel, db_row: typing.Any, rbacobject_id: IDType, user_roles: typing.List[dict]
     ) -> typing.Optional[DeleteError[PersonalDataGQLModel]]:
         service = info.ServiceCtx.Services.PersonalDataService
         return await service.ExecuteServiceMethod(
@@ -178,6 +202,7 @@ class PersonalDataMutation:
                 code='4e9caf74-4dce-4c11-bfe3-278f822c0001',
                 location='personal_data_delete',
                 _input=personal_data,
+                _entity=PersonalDataGQLModel.from_dataclass(db_row),
             ),
             OK=lambda result: None,
         )
