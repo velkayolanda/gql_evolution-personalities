@@ -3,6 +3,10 @@ import typing
 
 import strawberry
 from uoishelpers.gqlpermissions import OnlyForAuthentized
+from uoishelpers.gqlpermissions.LoadDataExtension import LoadDataExtension
+from uoishelpers.gqlpermissions.RbacProviderExtension import RbacProviderExtension
+from uoishelpers.gqlpermissions.UserAccessControlExtension import UserAccessControlExtension
+from uoishelpers.gqlpermissions.UserRoleProviderExtension import UserRoleProviderExtension
 from uoishelpers.resolvers import (
     DeleteError,
     InsertError,
@@ -14,6 +18,7 @@ from uoishelpers.resolvers import (
 
 from src.GraphTypeDefinitions.ApplicationInfo import ApplicationInfo
 from src.GraphTypeDefinitions.BaseGQLModel import BaseGQLModel, IDType
+from src.GraphTypeDefinitions.Domain_Personalities.PersonalData.PersonalDataGQLModel import PersonalDataGQLModel
 
 
 @createInputs2
@@ -126,10 +131,17 @@ class EducationMutation:
     @strawberry.mutation(
         description='Create a new Education record',
         permission_classes=[OnlyForAuthentized],
+        extensions=[
+            UserAccessControlExtension[InsertError, EducationGQLModel](roles=['administrátor', 'studijní administrátor', 'já']),
+            UserRoleProviderExtension[InsertError, EducationGQLModel](),
+            RbacProviderExtension[InsertError, EducationGQLModel](),
+            LoadDataExtension[InsertError, EducationGQLModel](getLoader=PersonalDataGQLModel.getLoader, primary_key_name='personality_id'),
+        ],
     )
     async def education_insert(
-        self, info: ApplicationInfo, education: EducationInsertGQLModel
+        self, info: ApplicationInfo, education: EducationInsertGQLModel, db_row: typing.Any, rbacobject_id: IDType, user_roles: typing.List[dict]
     ) -> typing.Union[EducationGQLModel, InsertError[EducationGQLModel]]:
+        education.rbacobject_id = rbacobject_id
         service = info.ServiceCtx.Services.EducationService
         return await service.ExecuteServiceMethod(
             service.Create(ctx=info.ServiceCtx, entity=education),
@@ -145,9 +157,15 @@ class EducationMutation:
     @strawberry.mutation(
         description='Update an existing Education record',
         permission_classes=[OnlyForAuthentized],
+        extensions=[
+            UserAccessControlExtension[UpdateError, EducationGQLModel](roles=['administrátor', 'studijní administrátor', 'já']),
+            UserRoleProviderExtension[UpdateError, EducationGQLModel](),
+            RbacProviderExtension[UpdateError, EducationGQLModel](),
+            LoadDataExtension[UpdateError, EducationGQLModel](),
+        ],
     )
     async def education_update(
-        self, info: ApplicationInfo, education: EducationUpdateGQLModel
+        self, info: ApplicationInfo, education: EducationUpdateGQLModel, db_row: typing.Any, rbacobject_id: IDType, user_roles: typing.List[dict]
     ) -> typing.Union[EducationGQLModel, UpdateError[EducationGQLModel]]:
         service = info.ServiceCtx.Services.EducationService
         return await service.ExecuteServiceMethod(
@@ -157,6 +175,7 @@ class EducationMutation:
                 code='b2c3d4e5-f6a7-8901-bcde-f12345670001',
                 location='education_update',
                 _input=education,
+                _entity=EducationGQLModel.from_dataclass(db_row),
             ),
             OK=EducationGQLModel.from_dataclass,
         )
@@ -164,9 +183,15 @@ class EducationMutation:
     @strawberry.mutation(
         description='Delete an Education record',
         permission_classes=[OnlyForAuthentized],
+        extensions=[
+            UserAccessControlExtension[DeleteError, EducationGQLModel](roles=['administrátor', 'studijní administrátor']),
+            UserRoleProviderExtension[DeleteError, EducationGQLModel](),
+            RbacProviderExtension[DeleteError, EducationGQLModel](),
+            LoadDataExtension[DeleteError, EducationGQLModel](),
+        ],
     )
     async def education_delete(
-        self, info: ApplicationInfo, education: EducationDeleteGQLModel
+        self, info: ApplicationInfo, education: EducationDeleteGQLModel, db_row: typing.Any, rbacobject_id: IDType, user_roles: typing.List[dict]
     ) -> typing.Optional[DeleteError[EducationGQLModel]]:
         service = info.ServiceCtx.Services.EducationService
         return await service.ExecuteServiceMethod(
@@ -176,6 +201,7 @@ class EducationMutation:
                 code='c3d4e5f6-a7b8-9012-cdef-123456780001',
                 location='education_delete',
                 _input=education,
+                _entity=EducationGQLModel.from_dataclass(db_row),
             ),
             OK=lambda result: None,
         )

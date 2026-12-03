@@ -148,7 +148,7 @@ services:
   # ── PersonalData – tvůj servis ────────────────────────────────────────────
   gql_personalities:
     <<: *common-gql
-    image: velkayolanda/gql-personalities:latest
+    #image: velkayolanda/gql-personalities:latest
     # SWITCH do DOCKER HUB: vymaz 3 liny dole (build, context, dockerfile)
 #    build:
 #      context: .

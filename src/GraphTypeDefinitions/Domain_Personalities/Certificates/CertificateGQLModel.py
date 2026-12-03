@@ -3,6 +3,10 @@ import typing
 
 import strawberry
 from uoishelpers.gqlpermissions import OnlyForAuthentized
+from uoishelpers.gqlpermissions.LoadDataExtension import LoadDataExtension
+from uoishelpers.gqlpermissions.RbacProviderExtension import RbacProviderExtension
+from uoishelpers.gqlpermissions.UserAccessControlExtension import UserAccessControlExtension
+from uoishelpers.gqlpermissions.UserRoleProviderExtension import UserRoleProviderExtension
 from uoishelpers.resolvers import (
     DeleteError,
     InsertError,
@@ -14,6 +18,7 @@ from uoishelpers.resolvers import (
 
 from src.GraphTypeDefinitions.ApplicationInfo import ApplicationInfo
 from src.GraphTypeDefinitions.BaseGQLModel import BaseGQLModel, IDType
+from src.GraphTypeDefinitions.Domain_Personalities.PersonalData.PersonalDataGQLModel import PersonalDataGQLModel
 
 
 @createInputs2
@@ -104,10 +109,17 @@ class CertificateMutation:
     @strawberry.mutation(
         description='Create a new user certificate record',
         permission_classes=[OnlyForAuthentized],
+        extensions=[
+            UserAccessControlExtension[InsertError, CertificateGQLModel](roles=['administrátor', 'studijní administrátor']),
+            UserRoleProviderExtension[InsertError, CertificateGQLModel](),
+            RbacProviderExtension[InsertError, CertificateGQLModel](),
+            LoadDataExtension[InsertError, CertificateGQLModel](getLoader=PersonalDataGQLModel.getLoader, primary_key_name='user_id'),
+        ],
     )
     async def certificate_insert(
-        self, info: ApplicationInfo, certificate: CertificateInsertGQLModel
+        self, info: ApplicationInfo, certificate: CertificateInsertGQLModel, db_row: typing.Any, rbacobject_id: IDType, user_roles: typing.List[dict]
     ) -> typing.Union[CertificateGQLModel, InsertError[CertificateGQLModel]]:
+        certificate.rbacobject_id = rbacobject_id
         service = info.ServiceCtx.Services.UserCertificateService
         return await service.ExecuteServiceMethod(
             service.Create(ctx=info.ServiceCtx, entity=certificate),
@@ -123,9 +135,15 @@ class CertificateMutation:
     @strawberry.mutation(
         description='Update an existing user certificate record',
         permission_classes=[OnlyForAuthentized],
+        extensions=[
+            UserAccessControlExtension[UpdateError, CertificateGQLModel](roles=['administrátor', 'studijní administrátor']),
+            UserRoleProviderExtension[UpdateError, CertificateGQLModel](),
+            RbacProviderExtension[UpdateError, CertificateGQLModel](),
+            LoadDataExtension[UpdateError, CertificateGQLModel](),
+        ],
     )
     async def certificate_update(
-        self, info: ApplicationInfo, certificate: CertificateUpdateGQLModel
+        self, info: ApplicationInfo, certificate: CertificateUpdateGQLModel, db_row: typing.Any, rbacobject_id: IDType, user_roles: typing.List[dict]
     ) -> typing.Union[CertificateGQLModel, UpdateError[CertificateGQLModel]]:
         service = info.ServiceCtx.Services.UserCertificateService
         return await service.ExecuteServiceMethod(
@@ -135,6 +153,7 @@ class CertificateMutation:
                 code='a1111111-b222-c333-d444-e55555555552',
                 location='certificate_update',
                 _input=certificate,
+                _entity=CertificateGQLModel.from_dataclass(db_row),
             ),
             OK=CertificateGQLModel.from_dataclass,
         )
@@ -142,9 +161,15 @@ class CertificateMutation:
     @strawberry.mutation(
         description='Delete a user certificate record',
         permission_classes=[OnlyForAuthentized],
+        extensions=[
+            UserAccessControlExtension[DeleteError, CertificateGQLModel](roles=['administrátor', 'studijní administrátor']),
+            UserRoleProviderExtension[DeleteError, CertificateGQLModel](),
+            RbacProviderExtension[DeleteError, CertificateGQLModel](),
+            LoadDataExtension[DeleteError, CertificateGQLModel](),
+        ],
     )
     async def certificate_delete(
-        self, info: ApplicationInfo, certificate: CertificateDeleteGQLModel
+        self, info: ApplicationInfo, certificate: CertificateDeleteGQLModel, db_row: typing.Any, rbacobject_id: IDType, user_roles: typing.List[dict]
     ) -> typing.Optional[DeleteError[CertificateGQLModel]]:
         service = info.ServiceCtx.Services.UserCertificateService
         return await service.ExecuteServiceMethod(
@@ -154,6 +179,7 @@ class CertificateMutation:
                 code='a1111111-b222-c333-d444-e55555555553',
                 location='certificate_delete',
                 _input=certificate,
+                _entity=CertificateGQLModel.from_dataclass(db_row),
             ),
             OK=lambda result: None,
         )
