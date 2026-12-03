@@ -13,6 +13,15 @@ from src.common.protocols import EntityProtocol
 
 IDType = uuid.UUID
 
+UserGQLModel = typing.Annotated[
+    'UserGQLModel',
+    strawberry.lazy('src.GraphTypeDefinitions.Domain_UG.UserGQLModel'),
+]
+RBACObjectGQLModel = typing.Annotated[
+    'RBACObjectGQLModel',
+    strawberry.lazy('src.GraphTypeDefinitions.Domain_UG.RBACObjectGQLModel'),
+]
+
 
 @schema_directive(
     repeatable=True,
@@ -36,6 +45,30 @@ class BaseGQLModel:
     createdby_id: typing.Optional[IDType] = strawberry.field(default=None, description='who created this entity', permission_classes=[OnlyForAuthentized])
     changedby_id: typing.Optional[IDType] = strawberry.field(default=None, description='who changed this entity', permission_classes=[OnlyForAuthentized])
     rbacobject_id: typing.Optional[IDType] = strawberry.field(default=None, description='rbac ruling object', permission_classes=[OnlyForAuthentized])
+
+    @strawberry.field(description='who created this entity', permission_classes=[OnlyForAuthentized])
+    async def createdby(self, info: ApplicationInfo) -> typing.Optional[UserGQLModel]:
+        user_id = self.get_db_value('createdby_id')
+        if user_id is None:
+            return None
+        from src.GraphTypeDefinitions.Domain_UG.UserGQLModel import UserGQLModel as _UserGQLModel
+        return await _UserGQLModel.resolve_reference(info=info, id=user_id)
+
+    @strawberry.field(description='who changed this entity', permission_classes=[OnlyForAuthentized])
+    async def changedby(self, info: ApplicationInfo) -> typing.Optional[UserGQLModel]:
+        user_id = self.get_db_value('changedby_id')
+        if user_id is None:
+            return None
+        from src.GraphTypeDefinitions.Domain_UG.UserGQLModel import UserGQLModel as _UserGQLModel
+        return await _UserGQLModel.resolve_reference(info=info, id=user_id)
+
+    @strawberry.field(description='rbac ruling object', permission_classes=[OnlyForAuthentized])
+    async def rbacobject(self, info: ApplicationInfo) -> typing.Optional[RBACObjectGQLModel]:
+        rbac_id = self.get_db_value('rbacobject_id')
+        if rbac_id is None:
+            return None
+        from src.GraphTypeDefinitions.Domain_UG.RBACObjectGQLModel import RBACObjectGQLModel as _RBACObjectGQLModel
+        return await _RBACObjectGQLModel.resolve_reference(info=info, id=rbac_id)
 
     @classmethod
     def getLoader(cls, info: ApplicationInfo) -> typing.Any:
