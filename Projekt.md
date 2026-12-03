@@ -317,3 +317,31 @@ pytest tests/services/test_servicedefinitions_crud.py -v -s
 - [ ] Docker image na Docker Hub
 - [ ] Dokončit README
 - [ ] Připravit obhajobu své části
+
+Update test:
+mutation ($input: PersonalDataUpdateGQLModel!) {
+  personalDataUpdate(personalData: $input) {
+    __typename
+    ... on PersonalDataGQLModel {
+      id
+      lastchange
+      note
+      citizenship
+      birthPlace
+    }
+    ... on PersonalDataGQLModelUpdateError {
+      msg
+      code
+      location
+      failed
+    }
+  }
+}
+
+{
+  "input": {
+    "id": "4d5e6f7a-8b9c-0d1e-2f3a-4b5c6d7e8f90",
+    "lastchange": "2026-12-03T07:42:20.768851",
+    "note": "Jan Novák (test update)"
+  }
+}
