@@ -23,7 +23,6 @@ class UserGQLModel:
 
     @classmethod
     async def resolve_reference(cls, info: strawberry.Info = None, id: IDType = None, **kwargs):
-        # uživatel žije v UG subgrafu, lokálně známe jen jeho id (ScalarResolver na tom volá await)
         if id is None:
             return None
         return cls(id=IDType(id) if isinstance(id, str) else id)

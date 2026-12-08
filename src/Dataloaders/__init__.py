@@ -2,15 +2,10 @@ from uoishelpers.dataloaders.LoaderMapBase import LoaderMapBase
 from uoishelpers.dataloaders.IDLoader import IDLoader
 
 import src.DBDefinitions
-from src.DBDefinitions import (
-    BaseDBModel,
-    EventModel,
-    EventInvitationModel,
-    ContactModel,
-    ContactTypeModel,
-    EmploymentModel,
-    EmploymentTypeModel,
-)
+from src.DBDefinitions import BaseDBModel, EventModel, EventInvitationModel
+from src.DBDefinitions import PersonalDataModel, EducationModel, EducationTypeModel
+from src.DBDefinitions import CertificateTypeModel, UserCertificateModel
+from src.DBDefinitions import ContactModel, ContactTypeModel, EmploymentModel, EmploymentTypeModel
 
 
 class LoaderMap(LoaderMapBase[BaseDBModel]):
@@ -18,6 +13,11 @@ class LoaderMap(LoaderMapBase[BaseDBModel]):
 
     EventModel: IDLoader[src.DBDefinitions.EventModel] = None
     EventInvitationModel: IDLoader[src.DBDefinitions.EventInvitationModel] = None
+    PersonalDataModel: IDLoader[src.DBDefinitions.PersonalDataModel] = None
+    EducationModel: IDLoader[src.DBDefinitions.EducationModel] = None
+    EducationTypeModel: IDLoader[src.DBDefinitions.EducationTypeModel] = None
+    CertificateTypeModel: IDLoader[src.DBDefinitions.CertificateTypeModel] = None
+    UserCertificateModel: IDLoader[src.DBDefinitions.UserCertificateModel] = None
     ContactModel: IDLoader[src.DBDefinitions.ContactModel] = None
     ContactTypeModel: IDLoader[src.DBDefinitions.ContactTypeModel] = None
     EmploymentModel: IDLoader[src.DBDefinitions.EmploymentModel] = None
@@ -27,6 +27,11 @@ class LoaderMap(LoaderMapBase[BaseDBModel]):
         super().__init__(session)
         self.EventModel = self.get(EventModel)
         self.EventInvitationModel = self.get(EventInvitationModel)
+        self.PersonalDataModel = self.get(PersonalDataModel)
+        self.EducationModel = self.get(EducationModel)
+        self.EducationTypeModel = self.get(EducationTypeModel)
+        self.CertificateTypeModel = self.get(CertificateTypeModel)
+        self.UserCertificateModel = self.get(UserCertificateModel)
         self.ContactModel = self.get(ContactModel)
         self.ContactTypeModel = self.get(ContactTypeModel)
         self.EmploymentModel = self.get(EmploymentModel)

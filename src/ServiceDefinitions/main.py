@@ -52,6 +52,18 @@ from src.ServiceDefinitions.ServiceContext import ServiceContext, SERVICES
 
 JsonDict = dict[str, typing.Any]
 
+# Default author/owner IDs used when creating entities via the CLI.
+# Mirrors the values seeded in systemdata.json for the velkayolanda account.
+_CLI_CREATEDBY_ID = "f3e1d9c7-b5a4-4e82-9f0e-1c2b3a4d5e6f"
+
+_CLI_RBAC_DEFAULTS: dict[str, str] = {
+    "EducationTypeService":   "1b9a8f7e-6d5c-4b3a-9281-0f1e2d3c4b5a",
+    "CertificateTypeService": "2c0b9a8f-7e6d-4c5b-a392-1f0e2d4c3b5a",
+    "PersonalDataService":    "3d1c0b9a-8f7e-4d6c-b4a3-2f1e0d5c4b6a",
+    "EducationService":       "4e2d1c0b-9a8f-4e7d-c5b4-3a2f1e0d6c5b",
+    "UserCertificateService": "5f3e2d1c-0b9a-4f8e-d6c5-4b3a2f1e0d7c",
+}
+
 
 class CliError(Exception):
     pass
@@ -61,15 +73,21 @@ def parse_payload(raw: str | None) -> JsonDict:
     if raw is None:
         return {}
 
-    if raw.startswith("@"):
+    if raw == "-":
+        import sys
+        raw = sys.stdin.read()
+    elif raw.startswith("@"):
         path = raw[1:]
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, "r", encoding="utf-8-sig") as f:
             result = json.load(f)
-    else:
-        try:
-            result = json.loads(raw)
-        except json.JSONDecodeError as e:
-            raise CliError(f"Invalid JSON payload: {e}") from e
+        if not isinstance(result, dict):
+            raise CliError("Payload must be a JSON object")
+        return result
+
+    try:
+        result = json.loads(raw)
+    except json.JSONDecodeError as e:
+        raise CliError(f"Invalid JSON payload: {e}") from e
 
     if not isinstance(result, dict):
         raise CliError("Payload must be a JSON object")
@@ -91,14 +109,9 @@ def json_default(value: typing.Any):
 
 
 def print_json(value: typing.Any) -> None:
-    print(
-        json.dumps(
-            value,
-            ensure_ascii=False,
-            indent=2,
-            default=json_default,
-        )
-    )
+    import sys
+    text = json.dumps(value, ensure_ascii=False, indent=2, default=json_default)
+    sys.stdout.buffer.write((text + "\n").encode("utf-8"))
 
 
 def normalize_name(value: str) -> str:
@@ -215,6 +228,25 @@ def get_relationships(model_cls: type) -> dict[str, RelationshipProperty]:
     }
 
 
+def _coerce_column_value(model_cls: type, key: str, value: typing.Any) -> typing.Any:
+    if value is None:
+        return None
+    mapper = inspect(model_cls)
+    for prop in mapper.attrs:
+        if not isinstance(prop, ColumnProperty) or prop.key != key:
+            continue
+        col_type = prop.columns[0].type
+        if isinstance(col_type, sqlalchemy.Uuid) and isinstance(value, str):
+            return uuid.UUID(value)
+        if isinstance(col_type, sqlalchemy.Date) and isinstance(value, str):
+            return datetime.date.fromisoformat(value)
+        if isinstance(col_type, sqlalchemy.DateTime) and isinstance(value, str):
+            return datetime.datetime.fromisoformat(value)
+        if isinstance(col_type, sqlalchemy.Boolean) and isinstance(value, str):
+            return value.lower() in ("true", "1", "yes")
+    return value
+
+
 def split_columns_and_relationships(
     model_cls: type,
     payload: JsonDict,
@@ -245,7 +277,7 @@ def split_columns_and_relationships(
             continue
 
         if key in column_names:
-            column_values[key] = coerce_column_value(model_cls, key, value)
+            column_values[key] = _coerce_column_value(model_cls, key, value)
         elif key in relationships:
             relationship_values[key] = value
         else:
@@ -464,6 +496,18 @@ async def op_create(
     if not isinstance(entity_payload, dict):
         raise CliError("'entity' must be an object")
 
+    entity_payload = dict(entity_payload)
+    column_names = get_column_names(model_cls)
+
+    for field in ("createdby_id", "changedby_id"):
+        if field in column_names and field not in entity_payload:
+            entity_payload[field] = _CLI_CREATEDBY_ID
+
+    if "rbacobject_id" in column_names and "rbacobject_id" not in entity_payload:
+        default_rbac = _CLI_RBAC_DEFAULTS.get(service_cls.__name__)
+        if default_rbac:
+            entity_payload["rbacobject_id"] = default_rbac
+
     entity = build_instance(model_cls, entity_payload)
 
     result = await service_cls.Create(
@@ -480,7 +524,8 @@ async def op_get(
     payload: JsonDict,
 ) -> JsonDict:
     model_cls = await get_service_model(ctx, service_cls)
-    primary_key_value = get_primary_key_value(model_cls, payload)
+    primary_key_name = get_primary_key_name(model_cls)
+    primary_key_value = _coerce_column_value(model_cls, primary_key_name, get_primary_key_value(model_cls, payload))
     include = parse_include(payload)
 
     result = await service_cls.ReadById(
@@ -677,14 +722,16 @@ async def run_async(args: argparse.Namespace) -> typing.Any:
     service_cls = resolve_service(args.service)
     payload = parse_payload(args.payload)
 
-    session_maker = await startEngine(
+    result = await startEngine(
         ComposeConnectionString(),
         makeDrop=args.drop,
         makeUp=not args.no_makeup,
     )
 
-    if session_maker is None:
+    if result is None:
         raise CliError("Unable to create async session maker")
+
+    session_maker, _ = result
 
     async with session_maker() as session:
         loaders = LoaderMap(session)
@@ -715,7 +762,6 @@ async def run_async(args: argparse.Namespace) -> typing.Any:
                 payload=payload,
             )
 
-        # loadery zapisuji do session, v aplikaci commituje SessionCommitExtension
         await session.commit()
         return result
 

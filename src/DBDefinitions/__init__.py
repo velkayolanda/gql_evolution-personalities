@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import create_async_engine
 
 from .BaseModel import BaseDBModel, IDType, UUIDColumn, UUIDFKey
 from .Domain_Events import EventModel, EventInvitationModel, EventTypeModel
+from .Domain_Personalities import PersonalDataModel, EducationTypeModel, EducationModel, CertificateTypeModel, UserCertificateModel
 from .Domain_Personalities2 import ContactModel, ContactTypeModel, EmploymentModel, EmploymentTypeModel
 
 
@@ -45,7 +46,7 @@ async def startEngine(connectionstring, makeDrop=False, makeUp=True):
         scopefunc=current_task,
     )
 
-    return async_sessionMaker
+    return async_sessionMaker, async_session_factory
 
 
 import os
@@ -68,17 +69,12 @@ def ComposeConnectionString():
 
 
 __all__ = [
-    "BaseDBModel",
-    "IDType",
-    "UUIDColumn",
-    "UUIDFKey",
-    "EventModel",
-    "EventInvitationModel",
-    "EventTypeModel",
-    "startEngine",
-    "ComposeConnectionString",
-    "EmploymentModel",
-    "ContactModel",
-    "ContactTypeModel",
-    "EmploymentTypeModel",
+    'BaseDBModel', 'IDType', 'UUIDColumn', 'UUIDFKey',
+    'EventModel', 'EventInvitationModel', 'EventTypeModel',
+    'PersonalDataModel',
+    'EducationTypeModel', 'EducationModel',
+    'CertificateTypeModel', 'UserCertificateModel',
+    'ContactModel', 'ContactTypeModel',
+    'EmploymentModel', 'EmploymentTypeModel',
+    'startEngine', 'ComposeConnectionString',
 ]

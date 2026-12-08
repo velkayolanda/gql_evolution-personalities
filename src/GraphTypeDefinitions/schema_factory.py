@@ -10,7 +10,7 @@ from src.GraphTypeDefinitions.ApplicationInfo import ApplicationInfo
 from src.GraphTypeDefinitions.default_resolver import gql_default_resolver
 from src.GraphTypeDefinitions.mutation import Mutation
 from src.GraphTypeDefinitions.query import Query
-from src.GraphTypeDefinitions.Domain_UG import UserGQLModel, StateGQLModel
+from src.GraphTypeDefinitions.Domain_UG import UserGQLModel, RBACObjectGQLModel
 from src.GraphTypeDefinitions.BaseGQLModel import Relation
 from src.GraphTypeDefinitions.SessionCommitExtension import SessionCommitExtension
 
@@ -32,8 +32,8 @@ def get_production_extensions() -> list[ExtensionSpec]:
         SessionCommitExtension,
         WhoAmIExtension,
         RolePermissionSchemaExtension,
-        lambda:ParserCache(1000),
-        lambda:ValidationCache(1000),
+        #lambda:ParserCache(1000),
+        #lambda:ValidationCache(1000),
     ]
 
 
@@ -65,7 +65,7 @@ def create_schema(
     return strawberry.federation.Schema(
         query=Query,
         mutation=Mutation,
-        types=[UserGQLModel, StateGQLModel],
+        types=[UserGQLModel, RBACObjectGQLModel],
         config=StrawberryConfig(
             default_resolver=gql_default_resolver,
             info_class=ApplicationInfo,

@@ -99,6 +99,10 @@ class BaseService(typing.Generic[T]):
     async def Update(cls, ctx, entity, extraValues=None) -> typing.Any:
         extraValues = extraValues or {}
         loader = await cls.getLoader(ctx)
+        if getattr(entity, 'lastchange', None) is None:
+            current = await loader.load(entity.id)
+            if current is not None:
+                entity.lastchange = current.lastchange
         result = await loader.update(entity=entity, extraValues=extraValues)
         if result is None:
             # IDLoader.update vraci None pri nesouhlasu lastchange nebo kdyz zaznam neexistuje;
@@ -124,6 +128,12 @@ class BaseService(typing.Generic[T]):
         result = None
         try:
             result = await coroutine
+            if result is None:
+                return await cls.call_error_callback(
+                    Error,
+                    msg="Record not found or optimistic lock mismatch (lastchange)",
+                    code='record-not-found',
+                )
             return await cls.call_callback(OK, result)
 
         except sqlalchemy.exc.SQLAlchemyError as e:
@@ -145,21 +155,32 @@ class BaseService(typing.Generic[T]):
 
         except Exception as e:
             code = getattr(e, 'code', 'unknown')
+            tb = e.__traceback__
+            filename = None
+            lineno = None
+            if tb is not None:
+                while tb.tb_next:
+                    tb = tb.tb_next
+                filename = tb.tb_frame.f_code.co_filename
+                lineno = tb.tb_lineno
             logger.exception("Unexpected service operation failure (code=%s)", code)
             return await cls.call_error_callback(
                 Error,
-                msg="Unexpected service error",
+                msg=f"Unexpected service error: {type(e).__name__}: {e} code({code})",
                 code=code,
+                filename=filename,
+                lineno=lineno,
+                exception=e,
             )
 
     @classmethod
-    async def call_error_callback(cls, Error, *, msg, code, exception=None):
+    async def call_error_callback(cls, Error, *, msg, code, exception=None, filename=None, lineno=None):
         # Chyba se vraci jako typovy error objekt (zadna vyjimka), proto ji je nutne
         # zapsat do chyb operace, jinak by SessionCommitExtension castecne zmeny commitla.
         errors = operation_errors.get()
         if errors is not None:
             errors.append({'msg': msg, 'code': code, '_input': {}})
-        return await cls.call_callback(Error, msg=msg, exception=exception, code=code)
+        return await cls.call_callback(Error, msg=msg, exception=exception, code=code, filename=filename, lineno=lineno)
 
     @classmethod
     async def call_callback(cls, callback, *args, **kwargs):
