@@ -91,7 +91,6 @@ localhost:9999/gql
 
 ---
 
-## Deníček – PersonalData část
 
 ### 2026-10-09 – DB vrstva PersonalData
 
