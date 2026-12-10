@@ -115,6 +115,14 @@ class BaseService(typing.Generic[T]):
     @classmethod
     async def Delete(cls, ctx, entity) -> typing.Any:
         loader = await cls.getLoader(ctx)
+        # optimisticky zamek jako u Update; vstup bez lastchange (napr. CLI) se nekontroluje
+        lastchange = getattr(entity, 'lastchange', None)
+        if lastchange is not None:
+            row = await loader.load(entity.id)
+            if row is None:
+                raise ServiceExceptionWithCode('Entity not found', code='c075c6f0-61ab-49aa-9d5f-2d13379db46c', location='Delete')
+            if row.lastchange != lastchange:
+                raise ServiceExceptionWithCode('Entity was changed meanwhile (lastchange mismatch)', code='2d42b4fb-302f-4280-8e75-cc08eddfe9a2', location='Delete')
         return await loader.delete(entity.id)
 
     @classmethod
