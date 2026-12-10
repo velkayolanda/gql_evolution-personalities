@@ -103,7 +103,14 @@ class BaseService(typing.Generic[T]):
             current = await loader.load(entity.id)
             if current is not None:
                 entity.lastchange = current.lastchange
-        return await loader.update(entity=entity, extraValues=extraValues)
+        result = await loader.update(entity=entity, extraValues=extraValues)
+        if result is None:
+            raise ServiceExceptionWithCode(
+                'Entity was changed meanwhile or does not exist (lastchange mismatch)',
+                code='cb30622e-9cfb-48b9-bda9-3099eb458311',
+                location='Update',
+            )
+        return result
 
     @classmethod
     async def Delete(cls, ctx, entity) -> typing.Any:

@@ -110,7 +110,13 @@ class SessionCommitExtension(SchemaExtension):
                 operation_type = self._get_operation_type() or 'mutation'
                 errors = context.get('errors', [])
 
-                if errors:
+                # Strawberry catches resolver exceptions as GraphQL errors — they never
+                # reach our except block below, so we must check execution_context.result
+                # explicitly to avoid committing after a resolver crash.
+                result = getattr(self.execution_context, 'result', None)
+                gql_errors = (result.errors if result is not None else None) or []
+
+                if errors or gql_errors:
                     await session.rollback()
                     print('Rollback session due to error flag', flush=True)
                 elif operation_type == 'mutation':
