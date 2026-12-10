@@ -220,7 +220,7 @@ def build_instance(model_cls: type, payload: JsonDict) -> typing.Any:
     """
     Vytvoří instanci SQLAlchemy modelu z payloadu.
 
-    Umí i vnořené relationship:
+    Umí i vnořené relationship::
 
         {
           "name": "Workshop",
@@ -363,7 +363,7 @@ def normalize_list_payload(
     """
     Normalizuje payload pro list/page operaci.
 
-    Podporovaný tvar:
+    Podporovaný tvar::
 
         {
           "where": {...},
@@ -374,7 +374,7 @@ def normalize_list_payload(
         }
 
     Pokud payload neobsahuje klíč "where", bere se celý payload jako where filtr.
-    To je praktické pro rychlé CLI použití:
+    To je praktické pro rychlé CLI použití::
 
         Event list '{"name": "Workshop"}'
     """

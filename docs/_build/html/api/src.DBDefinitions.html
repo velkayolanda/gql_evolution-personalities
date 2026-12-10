@@ -1,0 +1,1302 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="src.DBDefinitions.Domain_Events package" href="src.DBDefinitions.Domain_Events.html"><link rel="prev" title="src.AgentDefinitions.Toolsets package" href="src.AgentDefinitions.Toolsets.html">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>src.DBDefinitions package - gql_personalities 0.0.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">gql_personalities 0.0.1 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">gql_personalities 0.0.1 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">API Reference</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="src.html">src package</a><input aria-label="Toggle navigation of src package" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 has-children"><a class="reference internal" href="src.AgentDefinitions.html">src.AgentDefinitions package</a><input aria-label="Toggle navigation of src.AgentDefinitions package" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.AgentDefinitions.Toolsets.html">src.AgentDefinitions.Toolsets package</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children current-page"><a class="current reference internal" href="#">src.DBDefinitions package</a><input aria-label="Toggle navigation of src.DBDefinitions package" checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html">src.DBDefinitions.Domain_Events package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html">src.DBDefinitions.Domain_Personalities package</a><input aria-label="Toggle navigation of src.DBDefinitions.Domain_Personalities package" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.Certificates.html">src.DBDefinitions.Domain_Personalities.Certificates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.Education.html">src.DBDefinitions.Domain_Personalities.Education package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.PersonalData.html">src.DBDefinitions.Domain_Personalities.PersonalData package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html">src.DBDefinitions.Domain_Personalities2 package</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="src.Dataloaders.html">src.Dataloaders package</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="src.ServiceDefinitions.html">src.ServiceDefinitions package</a><input aria-label="Toggle navigation of src.ServiceDefinitions package" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.ServiceDefinitions.Domain_Events.html">src.ServiceDefinitions.Domain_Events package</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="src.ServiceDefinitions.Domain_Personalities.html">src.ServiceDefinitions.Domain_Personalities package</a><input aria-label="Toggle navigation of src.ServiceDefinitions.Domain_Personalities package" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="src.ServiceDefinitions.Domain_Personalities.Certificates.html">src.ServiceDefinitions.Domain_Personalities.Certificates package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.ServiceDefinitions.Domain_Personalities.Education.html">src.ServiceDefinitions.Domain_Personalities.Education package</a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.ServiceDefinitions.Domain_Personalities.PersonalData.html">src.ServiceDefinitions.Domain_Personalities.PersonalData package</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="src.ServiceDefinitions.Domain_Personalities2.html">src.ServiceDefinitions.Domain_Personalities2 package</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="src.common.html">src.common package</a></li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/api/src.DBDefinitions.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-src.DBDefinitions">
+<span id="src-dbdefinitions-package"></span><h1>src.DBDefinitions package<a class="headerlink" href="#module-src.DBDefinitions" title="Link to this heading">¶</a></h1>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.DBDefinitions.BaseDBModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">BaseDBModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/BaseModel.html#BaseDBModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.BaseDBModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">MappedAsDataclass</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">DeclarativeBase</span></code></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.IDType">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">IDType</span></span><a class="headerlink" href="#src.DBDefinitions.IDType" title="Link to this definition">¶</a></dt>
+<dd><p>alias of <code class="xref py py-class docutils literal notranslate"><span class="pre">UUID</span></code></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.UUIDColumn">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">UUIDColumn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/BaseModel.html#UUIDColumn"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.UUIDColumn" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.UUIDFKey">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">UUIDFKey</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ForeignKeyArg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/BaseModel.html#UUIDFKey"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.UUIDFKey" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">EventModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/Domain_Events/EventModel.html#EventModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.EventModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#src.DBDefinitions.BaseModel.BaseDBModel" title="src.DBDefinitions.BaseModel.BaseDBModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDBModel</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventModel.path_attribute_name">
+<span class="sig-name descname"><span class="pre">path_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'path'</span></span><a class="headerlink" href="#src.DBDefinitions.EventModel.path_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventModel.parent_attribute_name">
+<span class="sig-name descname"><span class="pre">parent_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'masterevent'</span></span><a class="headerlink" href="#src.DBDefinitions.EventModel.parent_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventModel.parent_id_attribute_name">
+<span class="sig-name descname"><span class="pre">parent_id_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'masterevent_id'</span></span><a class="headerlink" href="#src.DBDefinitions.EventModel.parent_id_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventModel.children_attribute_name">
+<span class="sig-name descname"><span class="pre">children_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'subevents'</span></span><a class="headerlink" href="#src.DBDefinitions.EventModel.children_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventModel.duration">
+<span class="sig-name descname"><span class="pre">duration</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#src.DBDefinitions.EventModel.duration" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventModel.valid">
+<span class="sig-name descname"><span class="pre">valid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#src.DBDefinitions.EventModel.valid" title="Link to this definition">¶</a></dt>
+<dd><p>Defines the SQL expression for the ‘valid’ property.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventModel.type">
+<span class="sig-name descname"><span class="pre">type</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EventTypeModel'</span></span><a class="headerlink" href="#src.DBDefinitions.EventModel.type" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventModel.masterevent">
+<span class="sig-name descname"><span class="pre">masterevent</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EventModel'</span></span><a class="headerlink" href="#src.DBDefinitions.EventModel.masterevent" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventModel.subevents">
+<span class="sig-name descname"><span class="pre">subevents</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EventModel'</span></span><a class="headerlink" href="#src.DBDefinitions.EventModel.subevents" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventModel.user_invitations">
+<span class="sig-name descname"><span class="pre">user_invitations</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EventInvitationModel'</span></span><a class="headerlink" href="#src.DBDefinitions.EventModel.user_invitations" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventInvitationModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">EventInvitationModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/Domain_Events/EventInvitationModel.html#EventInvitationModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.EventInvitationModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#src.DBDefinitions.BaseModel.BaseDBModel" title="src.DBDefinitions.BaseModel.BaseDBModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDBModel</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventInvitationModel.event">
+<span class="sig-name descname"><span class="pre">event</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EventModel'</span></span><a class="headerlink" href="#src.DBDefinitions.EventInvitationModel.event" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventTypeModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">EventTypeModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/Domain_Events/EventTypeModel.html#EventTypeModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.EventTypeModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#src.DBDefinitions.BaseModel.BaseDBModel" title="src.DBDefinitions.BaseModel.BaseDBModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDBModel</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventTypeModel.path_attribute_name">
+<span class="sig-name descname"><span class="pre">path_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'path'</span></span><a class="headerlink" href="#src.DBDefinitions.EventTypeModel.path_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventTypeModel.parent_attribute_name">
+<span class="sig-name descname"><span class="pre">parent_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'parent'</span></span><a class="headerlink" href="#src.DBDefinitions.EventTypeModel.parent_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventTypeModel.parent_id_attribute_name">
+<span class="sig-name descname"><span class="pre">parent_id_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'parent_id'</span></span><a class="headerlink" href="#src.DBDefinitions.EventTypeModel.parent_id_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventTypeModel.children_attribute_name">
+<span class="sig-name descname"><span class="pre">children_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'children'</span></span><a class="headerlink" href="#src.DBDefinitions.EventTypeModel.children_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventTypeModel.parent">
+<span class="sig-name descname"><span class="pre">parent</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EventTypeModel'</span></span><a class="headerlink" href="#src.DBDefinitions.EventTypeModel.parent" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventTypeModel.children">
+<span class="sig-name descname"><span class="pre">children</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EventTypeModel'</span></span><a class="headerlink" href="#src.DBDefinitions.EventTypeModel.children" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EventTypeModel.events">
+<span class="sig-name descname"><span class="pre">events</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EventModel'</span></span><a class="headerlink" href="#src.DBDefinitions.EventTypeModel.events" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.DBDefinitions.PersonalDataModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">PersonalDataModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/Domain_Personalities/PersonalData/PersonalDataModel.html#PersonalDataModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.PersonalDataModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#src.DBDefinitions.BaseModel.BaseDBModel" title="src.DBDefinitions.BaseModel.BaseDBModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDBModel</span></code></a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.DBDefinitions.EducationTypeModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">EducationTypeModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/Domain_Personalities/Education/EducationTypeModel.html#EducationTypeModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.EducationTypeModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#src.DBDefinitions.BaseModel.BaseDBModel" title="src.DBDefinitions.BaseModel.BaseDBModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDBModel</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EducationTypeModel.path_attribute_name">
+<span class="sig-name descname"><span class="pre">path_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'path'</span></span><a class="headerlink" href="#src.DBDefinitions.EducationTypeModel.path_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EducationTypeModel.parent_attribute_name">
+<span class="sig-name descname"><span class="pre">parent_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'parent'</span></span><a class="headerlink" href="#src.DBDefinitions.EducationTypeModel.parent_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EducationTypeModel.parent_id_attribute_name">
+<span class="sig-name descname"><span class="pre">parent_id_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'parent_id'</span></span><a class="headerlink" href="#src.DBDefinitions.EducationTypeModel.parent_id_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EducationTypeModel.children_attribute_name">
+<span class="sig-name descname"><span class="pre">children_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'children'</span></span><a class="headerlink" href="#src.DBDefinitions.EducationTypeModel.children_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EducationTypeModel.parent">
+<span class="sig-name descname"><span class="pre">parent</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EducationTypeModel'</span></span><a class="headerlink" href="#src.DBDefinitions.EducationTypeModel.parent" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EducationTypeModel.children">
+<span class="sig-name descname"><span class="pre">children</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EducationTypeModel'</span></span><a class="headerlink" href="#src.DBDefinitions.EducationTypeModel.children" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EducationTypeModel.educations">
+<span class="sig-name descname"><span class="pre">educations</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EducationModel'</span></span><a class="headerlink" href="#src.DBDefinitions.EducationTypeModel.educations" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.DBDefinitions.EducationModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">EducationModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/Domain_Personalities/Education/EducationModel.html#EducationModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.EducationModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#src.DBDefinitions.BaseModel.BaseDBModel" title="src.DBDefinitions.BaseModel.BaseDBModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDBModel</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EducationModel.type">
+<span class="sig-name descname"><span class="pre">type</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EducationTypeModel'</span></span><a class="headerlink" href="#src.DBDefinitions.EducationModel.type" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.DBDefinitions.CertificateTypeModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">CertificateTypeModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/Domain_Personalities/Certificates/CertificateTypeModel.html#CertificateTypeModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.CertificateTypeModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#src.DBDefinitions.BaseModel.BaseDBModel" title="src.DBDefinitions.BaseModel.BaseDBModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDBModel</span></code></a></p>
+<p>Katalog typů certifikátů (číselník).
+Tato tabulka udržuje hierarchickou strukturu (strom) všech dostupných
+certifikátů a jejich kategorií (např. kategorie Angličtina -&gt; STANAG 6001).</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.CertificateTypeModel.path_attribute_name">
+<span class="sig-name descname"><span class="pre">path_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'path'</span></span><a class="headerlink" href="#src.DBDefinitions.CertificateTypeModel.path_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.CertificateTypeModel.parent_attribute_name">
+<span class="sig-name descname"><span class="pre">parent_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'master_certificate_type'</span></span><a class="headerlink" href="#src.DBDefinitions.CertificateTypeModel.parent_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.CertificateTypeModel.parent_id_attribute_name">
+<span class="sig-name descname"><span class="pre">parent_id_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'master_certificate_type_id'</span></span><a class="headerlink" href="#src.DBDefinitions.CertificateTypeModel.parent_id_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.CertificateTypeModel.children_attribute_name">
+<span class="sig-name descname"><span class="pre">children_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'sub_certificate_types'</span></span><a class="headerlink" href="#src.DBDefinitions.CertificateTypeModel.children_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.CertificateTypeModel.master_certificate_type">
+<span class="sig-name descname"><span class="pre">master_certificate_type</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'CertificateTypeModel'</span></span><a class="headerlink" href="#src.DBDefinitions.CertificateTypeModel.master_certificate_type" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.CertificateTypeModel.sub_certificate_types">
+<span class="sig-name descname"><span class="pre">sub_certificate_types</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'CertificateTypeModel'</span></span><a class="headerlink" href="#src.DBDefinitions.CertificateTypeModel.sub_certificate_types" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.DBDefinitions.UserCertificateModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">UserCertificateModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/Domain_Personalities/Certificates/UserCertificateModel.html#UserCertificateModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.UserCertificateModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#src.DBDefinitions.BaseModel.BaseDBModel" title="src.DBDefinitions.BaseModel.BaseDBModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDBModel</span></code></a></p>
+<p>Spojovací tabulka pro přiřazení konkrétního certifikátu konkrétní osobě.
+Zaznamenává reálný stav (kdy byl vydán a do kdy platí).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.DBDefinitions.ContactModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">ContactModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/Domain_Personalities2/ContactModel.html#ContactModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.ContactModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#src.DBDefinitions.BaseModel.BaseDBModel" title="src.DBDefinitions.BaseModel.BaseDBModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDBModel</span></code></a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.DBDefinitions.ContactTypeModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">ContactTypeModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/Domain_Personalities2/ContactTypeModel.html#ContactTypeModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.ContactTypeModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#src.DBDefinitions.BaseModel.BaseDBModel" title="src.DBDefinitions.BaseModel.BaseDBModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDBModel</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.ContactTypeModel.path_attribute_name">
+<span class="sig-name descname"><span class="pre">path_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'path'</span></span><a class="headerlink" href="#src.DBDefinitions.ContactTypeModel.path_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.ContactTypeModel.parent_attribute_name">
+<span class="sig-name descname"><span class="pre">parent_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'parent'</span></span><a class="headerlink" href="#src.DBDefinitions.ContactTypeModel.parent_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.ContactTypeModel.parent_id_attribute_name">
+<span class="sig-name descname"><span class="pre">parent_id_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'parent_id'</span></span><a class="headerlink" href="#src.DBDefinitions.ContactTypeModel.parent_id_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.ContactTypeModel.children_attribute_name">
+<span class="sig-name descname"><span class="pre">children_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'children'</span></span><a class="headerlink" href="#src.DBDefinitions.ContactTypeModel.children_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.ContactTypeModel.parent">
+<span class="sig-name descname"><span class="pre">parent</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ContactTypeModel'</span></span><a class="headerlink" href="#src.DBDefinitions.ContactTypeModel.parent" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.ContactTypeModel.children">
+<span class="sig-name descname"><span class="pre">children</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'ContactTypeModel'</span></span><a class="headerlink" href="#src.DBDefinitions.ContactTypeModel.children" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.DBDefinitions.EmploymentModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">EmploymentModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/Domain_Personalities2/EmploymentModel.html#EmploymentModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.EmploymentModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#src.DBDefinitions.BaseModel.BaseDBModel" title="src.DBDefinitions.BaseModel.BaseDBModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDBModel</span></code></a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.DBDefinitions.EmploymentTypeModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">EmploymentTypeModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/Domain_Personalities2/EmploymentTypeModel.html#EmploymentTypeModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.EmploymentTypeModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#src.DBDefinitions.BaseModel.BaseDBModel" title="src.DBDefinitions.BaseModel.BaseDBModel"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseDBModel</span></code></a></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EmploymentTypeModel.path_attribute_name">
+<span class="sig-name descname"><span class="pre">path_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'path'</span></span><a class="headerlink" href="#src.DBDefinitions.EmploymentTypeModel.path_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EmploymentTypeModel.parent_attribute_name">
+<span class="sig-name descname"><span class="pre">parent_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'parent'</span></span><a class="headerlink" href="#src.DBDefinitions.EmploymentTypeModel.parent_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EmploymentTypeModel.parent_id_attribute_name">
+<span class="sig-name descname"><span class="pre">parent_id_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'parent_id'</span></span><a class="headerlink" href="#src.DBDefinitions.EmploymentTypeModel.parent_id_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EmploymentTypeModel.children_attribute_name">
+<span class="sig-name descname"><span class="pre">children_attribute_name</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'children'</span></span><a class="headerlink" href="#src.DBDefinitions.EmploymentTypeModel.children_attribute_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EmploymentTypeModel.parent">
+<span class="sig-name descname"><span class="pre">parent</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EmploymentTypeModel'</span></span><a class="headerlink" href="#src.DBDefinitions.EmploymentTypeModel.parent" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.EmploymentTypeModel.children">
+<span class="sig-name descname"><span class="pre">children</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'EmploymentTypeModel'</span></span><a class="headerlink" href="#src.DBDefinitions.EmploymentTypeModel.children" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.startEngine">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">startEngine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">connectionstring</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">makeDrop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">makeUp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions.html#startEngine"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.startEngine" title="Link to this definition">¶</a></dt>
+<dd><p>Provede nezbytne ukony a vrati asynchronni SessionMaker</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.ComposeConnectionString">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.</span></span><span class="sig-name descname"><span class="pre">ComposeConnectionString</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions.html#ComposeConnectionString"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.ComposeConnectionString" title="Link to this definition">¶</a></dt>
+<dd><p>Odvozuje connectionString z promennych prostredi (nebo z Docker Envs, coz je fakticky totez).
+Lze predelat na napr. konfiguracni file.</p>
+</dd></dl>
+
+<section id="subpackages">
+<h2>Subpackages<a class="headerlink" href="#subpackages" title="Link to this heading">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html">src.DBDefinitions.Domain_Events package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel"><code class="docutils literal notranslate"><span class="pre">EventModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.path_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventModel.path_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.parent_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventModel.parent_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.parent_id_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventModel.parent_id_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.children_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventModel.children_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.duration"><code class="docutils literal notranslate"><span class="pre">EventModel.duration()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.valid"><code class="docutils literal notranslate"><span class="pre">EventModel.valid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.type"><code class="docutils literal notranslate"><span class="pre">EventModel.type</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.masterevent"><code class="docutils literal notranslate"><span class="pre">EventModel.masterevent</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.subevents"><code class="docutils literal notranslate"><span class="pre">EventModel.subevents</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.user_invitations"><code class="docutils literal notranslate"><span class="pre">EventModel.user_invitations</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventInvitationModel"><code class="docutils literal notranslate"><span class="pre">EventInvitationModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventInvitationModel.event"><code class="docutils literal notranslate"><span class="pre">EventInvitationModel.event</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventTypeModel"><code class="docutils literal notranslate"><span class="pre">EventTypeModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventTypeModel.path_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.path_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventTypeModel.parent_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.parent_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventTypeModel.parent_id_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.parent_id_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventTypeModel.children_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.children_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventTypeModel.parent"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.parent</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventTypeModel.children"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.children</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventTypeModel.events"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.events</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#module-src.DBDefinitions.Domain_Events.EventInvitationModel">src.DBDefinitions.Domain_Events.EventInvitationModel module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventInvitationModel.EventInvitationModel"><code class="docutils literal notranslate"><span class="pre">EventInvitationModel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventInvitationModel.EventInvitationModel.event"><code class="docutils literal notranslate"><span class="pre">EventInvitationModel.event</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#module-src.DBDefinitions.Domain_Events.EventModel">src.DBDefinitions.Domain_Events.EventModel module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.EventModel"><code class="docutils literal notranslate"><span class="pre">EventModel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.EventModel.path_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventModel.path_attribute_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.EventModel.parent_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventModel.parent_attribute_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.EventModel.parent_id_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventModel.parent_id_attribute_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.EventModel.children_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventModel.children_attribute_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.EventModel.duration"><code class="docutils literal notranslate"><span class="pre">EventModel.duration()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.EventModel.valid"><code class="docutils literal notranslate"><span class="pre">EventModel.valid()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.EventModel.type"><code class="docutils literal notranslate"><span class="pre">EventModel.type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.EventModel.masterevent"><code class="docutils literal notranslate"><span class="pre">EventModel.masterevent</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.EventModel.subevents"><code class="docutils literal notranslate"><span class="pre">EventModel.subevents</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventModel.EventModel.user_invitations"><code class="docutils literal notranslate"><span class="pre">EventModel.user_invitations</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#module-src.DBDefinitions.Domain_Events.EventTypeModel">src.DBDefinitions.Domain_Events.EventTypeModel module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventTypeModel.EventTypeModel"><code class="docutils literal notranslate"><span class="pre">EventTypeModel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventTypeModel.EventTypeModel.path_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.path_attribute_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventTypeModel.EventTypeModel.parent_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.parent_attribute_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventTypeModel.EventTypeModel.parent_id_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.parent_id_attribute_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventTypeModel.EventTypeModel.children_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.children_attribute_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventTypeModel.EventTypeModel.parent"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.parent</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventTypeModel.EventTypeModel.children"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.children</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Events.html#src.DBDefinitions.Domain_Events.EventTypeModel.EventTypeModel.events"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.events</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html">src.DBDefinitions.Domain_Personalities package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.PersonalDataModel"><code class="docutils literal notranslate"><span class="pre">PersonalDataModel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.EducationModel"><code class="docutils literal notranslate"><span class="pre">EducationModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.EducationModel.type"><code class="docutils literal notranslate"><span class="pre">EducationModel.type</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.EducationTypeModel"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.EducationTypeModel.path_attribute_name"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel.path_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.EducationTypeModel.parent_attribute_name"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel.parent_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.EducationTypeModel.parent_id_attribute_name"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel.parent_id_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.EducationTypeModel.children_attribute_name"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel.children_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.EducationTypeModel.parent"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel.parent</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.EducationTypeModel.children"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel.children</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.EducationTypeModel.educations"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel.educations</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.CertificateTypeModel"><code class="docutils literal notranslate"><span class="pre">CertificateTypeModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.CertificateTypeModel.path_attribute_name"><code class="docutils literal notranslate"><span class="pre">CertificateTypeModel.path_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.CertificateTypeModel.parent_attribute_name"><code class="docutils literal notranslate"><span class="pre">CertificateTypeModel.parent_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.CertificateTypeModel.parent_id_attribute_name"><code class="docutils literal notranslate"><span class="pre">CertificateTypeModel.parent_id_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.CertificateTypeModel.children_attribute_name"><code class="docutils literal notranslate"><span class="pre">CertificateTypeModel.children_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.CertificateTypeModel.master_certificate_type"><code class="docutils literal notranslate"><span class="pre">CertificateTypeModel.master_certificate_type</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.CertificateTypeModel.sub_certificate_types"><code class="docutils literal notranslate"><span class="pre">CertificateTypeModel.sub_certificate_types</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#src.DBDefinitions.Domain_Personalities.UserCertificateModel"><code class="docutils literal notranslate"><span class="pre">UserCertificateModel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.html#subpackages">Subpackages</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.Certificates.html">src.DBDefinitions.Domain_Personalities.Certificates package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.Certificates.html#src.DBDefinitions.Domain_Personalities.Certificates.CertificateTypeModel"><code class="docutils literal notranslate"><span class="pre">CertificateTypeModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.Certificates.html#src.DBDefinitions.Domain_Personalities.Certificates.UserCertificateModel"><code class="docutils literal notranslate"><span class="pre">UserCertificateModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.Certificates.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.Certificates.html#module-src.DBDefinitions.Domain_Personalities.Certificates.CertificateTypeModel">src.DBDefinitions.Domain_Personalities.Certificates.CertificateTypeModel module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.Certificates.html#module-src.DBDefinitions.Domain_Personalities.Certificates.UserCertificateModel">src.DBDefinitions.Domain_Personalities.Certificates.UserCertificateModel module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.Education.html">src.DBDefinitions.Domain_Personalities.Education package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.Education.html#src.DBDefinitions.Domain_Personalities.Education.EducationTypeModel"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.Education.html#src.DBDefinitions.Domain_Personalities.Education.EducationModel"><code class="docutils literal notranslate"><span class="pre">EducationModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.Education.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.Education.html#module-src.DBDefinitions.Domain_Personalities.Education.EducationModel">src.DBDefinitions.Domain_Personalities.Education.EducationModel module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.Education.html#module-src.DBDefinitions.Domain_Personalities.Education.EducationTypeModel">src.DBDefinitions.Domain_Personalities.Education.EducationTypeModel module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.PersonalData.html">src.DBDefinitions.Domain_Personalities.PersonalData package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.PersonalData.html#src.DBDefinitions.Domain_Personalities.PersonalData.PersonalDataModel"><code class="docutils literal notranslate"><span class="pre">PersonalDataModel</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.PersonalData.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities.PersonalData.html#module-src.DBDefinitions.Domain_Personalities.PersonalData.PersonalDataModel">src.DBDefinitions.Domain_Personalities.PersonalData.PersonalDataModel module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html">src.DBDefinitions.Domain_Personalities2 package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.ContactModel"><code class="docutils literal notranslate"><span class="pre">ContactModel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.ContactTypeModel"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.ContactTypeModel.path_attribute_name"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.path_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.ContactTypeModel.parent_attribute_name"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.parent_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.ContactTypeModel.parent_id_attribute_name"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.parent_id_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.ContactTypeModel.children_attribute_name"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.children_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.ContactTypeModel.parent"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.parent</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.ContactTypeModel.children"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.children</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.EmploymentModel"><code class="docutils literal notranslate"><span class="pre">EmploymentModel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.EmploymentTypeModel"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.EmploymentTypeModel.path_attribute_name"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.path_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.EmploymentTypeModel.parent_attribute_name"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.parent_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.EmploymentTypeModel.parent_id_attribute_name"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.parent_id_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.EmploymentTypeModel.children_attribute_name"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.children_attribute_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.EmploymentTypeModel.parent"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.parent</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.EmploymentTypeModel.children"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.children</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#submodules">Submodules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#module-src.DBDefinitions.Domain_Personalities2.ContactModel">src.DBDefinitions.Domain_Personalities2.ContactModel module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.ContactModel.ContactModel"><code class="docutils literal notranslate"><span class="pre">ContactModel</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#module-src.DBDefinitions.Domain_Personalities2.ContactTypeModel">src.DBDefinitions.Domain_Personalities2.ContactTypeModel module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.ContactTypeModel.ContactTypeModel"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.ContactTypeModel.ContactTypeModel.path_attribute_name"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.path_attribute_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.ContactTypeModel.ContactTypeModel.parent_attribute_name"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.parent_attribute_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.ContactTypeModel.ContactTypeModel.parent_id_attribute_name"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.parent_id_attribute_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.ContactTypeModel.ContactTypeModel.children_attribute_name"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.children_attribute_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.ContactTypeModel.ContactTypeModel.parent"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.parent</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.ContactTypeModel.ContactTypeModel.children"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.children</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#module-src.DBDefinitions.Domain_Personalities2.EmploymentModel">src.DBDefinitions.Domain_Personalities2.EmploymentModel module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.EmploymentModel.EmploymentModel"><code class="docutils literal notranslate"><span class="pre">EmploymentModel</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#module-src.DBDefinitions.Domain_Personalities2.EmploymentTypeModel">src.DBDefinitions.Domain_Personalities2.EmploymentTypeModel module</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.EmploymentTypeModel.EmploymentTypeModel"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.EmploymentTypeModel.EmploymentTypeModel.path_attribute_name"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.path_attribute_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.EmploymentTypeModel.EmploymentTypeModel.parent_attribute_name"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.parent_attribute_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.EmploymentTypeModel.EmploymentTypeModel.parent_id_attribute_name"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.parent_id_attribute_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.EmploymentTypeModel.EmploymentTypeModel.children_attribute_name"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.children_attribute_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.EmploymentTypeModel.EmploymentTypeModel.parent"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.parent</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="src.DBDefinitions.Domain_Personalities2.html#src.DBDefinitions.Domain_Personalities2.EmploymentTypeModel.EmploymentTypeModel.children"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.children</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">¶</a></h2>
+</section>
+<section id="module-src.DBDefinitions.BaseModel">
+<span id="src-dbdefinitions-basemodel-module"></span><h2>src.DBDefinitions.BaseModel module<a class="headerlink" href="#module-src.DBDefinitions.BaseModel" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.BaseModel.UUIDFKey">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.BaseModel.</span></span><span class="sig-name descname"><span class="pre">UUIDFKey</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ForeignKeyArg</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/BaseModel.html#UUIDFKey"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.BaseModel.UUIDFKey" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.BaseModel.UUIDColumn">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.BaseModel.</span></span><span class="sig-name descname"><span class="pre">UUIDColumn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/BaseModel.html#UUIDColumn"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.BaseModel.UUIDColumn" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.DBDefinitions.BaseModel.BaseDBModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.BaseModel.</span></span><span class="sig-name descname"><span class="pre">BaseDBModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/BaseModel.html#BaseDBModel"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.BaseModel.BaseDBModel" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">MappedAsDataclass</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">DeclarativeBase</span></code></p>
+</dd></dl>
+
+</section>
+<section id="module-src.DBDefinitions.main">
+<span id="src-dbdefinitions-main-module"></span><h2>src.DBDefinitions.main module<a class="headerlink" href="#module-src.DBDefinitions.main" title="Link to this heading">¶</a></h2>
+<p>Testovací / seedovací CLI nástroj nad DB modely.</p>
+<p>Použití:</p>
+<blockquote>
+<div><p>python -m src.DBDefinitions.main Event create ‘{“name”: “Workshop”}’</p>
+<p>python -m src.DBDefinitions.main Event get ‘{“id”: “…”}’</p>
+<p>python -m src.DBDefinitions.main Event list ‘{“where”: {“name”: “Workshop”}}’</p>
+<p>python -m src.DBDefinitions.main Event update ‘{“id”: “…”, “name”: “New name”}’</p>
+<p>python -m src.DBDefinitions.main Event delete ‘{“id”: “…”}’</p>
+</div></blockquote>
+<p>Payload lze načíst i ze souboru:</p>
+<blockquote>
+<div><p>python -m src.DBDefinitions.main Event create &#64;payload.json</p>
+</div></blockquote>
+<dl class="py exception">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.CliError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">CliError</span></span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#CliError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.CliError" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Exception</span></code></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.parse_payload">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">parse_payload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#parse_payload"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.parse_payload" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.json_default">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">json_default</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#json_default"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.json_default" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.print_json">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">print_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#print_json"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.print_json" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.normalize_name">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">normalize_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#normalize_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.normalize_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.iter_mapped_classes">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">iter_mapped_classes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#iter_mapped_classes"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.iter_mapped_classes" title="Link to this definition">¶</a></dt>
+<dd><p>Vrátí všechny SQLAlchemy mapované třídy registrované pod BaseModel.</p>
+<p>Důležité:
+Aby zde byly doménové modely dostupné, musí být importované v
+DBDefinitions/__init__.py, např.:</p>
+<blockquote>
+<div><p>from .Domain_Events import EventModel, EventInvitationModel</p>
+</div></blockquote>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.build_entity_index">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">build_entity_index</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#build_entity_index"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.build_entity_index" title="Link to this definition">¶</a></dt>
+<dd><p>Vytvoří vyhledávací index entit bez ručního výčtu.</p>
+<dl class="simple">
+<dt>Podporované aliasy:</dt><dd><ul class="simple">
+<li><p>název třídy: EventModel</p></li>
+<li><p>název bez suffixu Model: Event</p></li>
+<li><p>název tabulky: events</p></li>
+<li><p>normalizované varianty bez _, -, case insensitive</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.resolve_entity">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">resolve_entity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">entity_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#resolve_entity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.resolve_entity" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.get_column_names">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">get_column_names</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_cls</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#get_column_names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.get_column_names" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.get_relationships">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">get_relationships</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_cls</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#get_relationships"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.get_relationships" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.coerce_column_value">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">coerce_column_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#coerce_column_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.coerce_column_value" title="Link to this definition">¶</a></dt>
+<dd><p>JSON umi jen str, datumy a UUID je treba prevest podle typu sloupce.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.split_columns_and_relationships">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">split_columns_and_relationships</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#split_columns_and_relationships"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.split_columns_and_relationships" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.build_instance">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">build_instance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#build_instance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.build_instance" title="Link to this definition">¶</a></dt>
+<dd><p>Vytvoří instanci SQLAlchemy modelu z payloadu.</p>
+<p>Umí i vnořené relationship:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+  <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Workshop"</span><span class="p">,</span>
+  <span class="s2">"invitations"</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"user_id"</span><span class="p">:</span> <span class="s2">"..."</span><span class="p">,</span> <span class="s2">"state_id"</span><span class="p">:</span> <span class="s2">"..."</span><span class="p">}</span>
+  <span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Funguje pouze pro relationship deklarované v DB modelu pomocí relationship().</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.serialize_instance">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">serialize_instance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">instance</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">include</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visited</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#serialize_instance"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.serialize_instance" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.get_primary_key_name">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">get_primary_key_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_cls</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#get_primary_key_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.get_primary_key_name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.get_primary_key_value">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">get_primary_key_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#get_primary_key_value"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.get_primary_key_value" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.parse_include">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">parse_include</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#parse_include"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.parse_include" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.normalize_list_payload">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">normalize_list_payload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#normalize_list_payload"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.normalize_list_payload" title="Link to this definition">¶</a></dt>
+<dd><p>Normalizuje payload pro list/page operaci.</p>
+<p>Podporovaný tvar:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+  <span class="s2">"where"</span><span class="p">:</span> <span class="p">{</span><span class="o">...</span><span class="p">},</span>
+  <span class="s2">"include"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"invitations"</span><span class="p">],</span>
+  <span class="s2">"limit"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
+  <span class="s2">"offset"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+  <span class="s2">"order_by"</span><span class="p">:</span> <span class="s2">"-created"</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Pokud payload neobsahuje klíč “where”, bere se celý payload jako where filtr.
+To je praktické pro rychlé CLI použití:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Event</span> <span class="nb">list</span> <span class="s1">'{"name": "Workshop"}'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.op_create">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">op_create</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#op_create"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.op_create" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.op_get">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">op_get</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#op_get"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.op_get" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.op_list">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">op_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#op_list"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.op_list" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.op_update">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">op_update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#op_update"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.op_update" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.op_delete">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">op_delete</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model_cls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#op_delete"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.op_delete" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.run_async">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">run_async</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#run_async"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.run_async" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.create_arg_parser">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">create_arg_parser</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#create_arg_parser"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.create_arg_parser" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.main.main">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.main.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/main.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.main.main" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</section>
+<section id="module-src.DBDefinitions.runtime">
+<span id="src-dbdefinitions-runtime-module"></span><h2>src.DBDefinitions.runtime module<a class="headerlink" href="#module-src.DBDefinitions.runtime" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="src.DBDefinitions.runtime.DatabaseSettings">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.runtime.</span></span><span class="sig-name descname"><span class="pre">DatabaseSettings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">connection_string</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">make_drop</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'bool'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">make_up</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'bool'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'bool'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/runtime.html#DatabaseSettings"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.runtime.DatabaseSettings" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.runtime.DatabaseSettings.connection_string">
+<span class="sig-name descname"><span class="pre">connection_string</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#src.DBDefinitions.runtime.DatabaseSettings.connection_string" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.runtime.DatabaseSettings.make_drop">
+<span class="sig-name descname"><span class="pre">make_drop</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></span><a class="headerlink" href="#src.DBDefinitions.runtime.DatabaseSettings.make_drop" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.runtime.DatabaseSettings.make_up">
+<span class="sig-name descname"><span class="pre">make_up</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#src.DBDefinitions.runtime.DatabaseSettings.make_up" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.runtime.DatabaseSettings.seed_data">
+<span class="sig-name descname"><span class="pre">seed_data</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#src.DBDefinitions.runtime.DatabaseSettings.seed_data" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="src.DBDefinitions.runtime.DatabaseRuntime">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.runtime.</span></span><span class="sig-name descname"><span class="pre">DatabaseRuntime</span></span><a class="reference internal" href="../_modules/src/DBDefinitions/runtime.html#DatabaseRuntime"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.runtime.DatabaseRuntime" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Process-wide database runtime.</p>
+<p>The runtime owns the SQLAlchemy async session maker created during
+application startup. Individual GraphQL requests still get their own
+AsyncSession and LoaderMap; only the engine/session-maker is singleton-like.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="src.DBDefinitions.runtime.DatabaseRuntime.is_started">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_started</span></span><a class="headerlink" href="#src.DBDefinitions.runtime.DatabaseRuntime.is_started" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="src.DBDefinitions.runtime.DatabaseRuntime.session_maker">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">session_maker</span></span><a class="headerlink" href="#src.DBDefinitions.runtime.DatabaseRuntime.session_maker" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.DBDefinitions.runtime.DatabaseRuntime.start">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/runtime.html#DatabaseRuntime.start"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.runtime.DatabaseRuntime.start" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.DBDefinitions.runtime.DatabaseRuntime.session">
+<span class="sig-name descname"><span class="pre">session</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/runtime.html#DatabaseRuntime.session"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.runtime.DatabaseRuntime.session" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="src.DBDefinitions.runtime.DatabaseRuntime.stop">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/runtime.html#DatabaseRuntime.stop"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.runtime.DatabaseRuntime.stop" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="src.DBDefinitions.runtime.Database">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.runtime.</span></span><span class="sig-name descname"><span class="pre">Database</span></span><a class="headerlink" href="#src.DBDefinitions.runtime.Database" title="Link to this definition">¶</a></dt>
+<dd><p>alias of <a class="reference internal" href="#src.DBDefinitions.runtime.DatabaseRuntime" title="src.DBDefinitions.runtime.DatabaseRuntime"><code class="xref py py-class docutils literal notranslate"><span class="pre">DatabaseRuntime</span></code></a></p>
+</dd></dl>
+
+</section>
+<section id="module-src.DBDefinitions.seed">
+<span id="src-dbdefinitions-seed-module"></span><h2>src.DBDefinitions.seed module<a class="headerlink" href="#module-src.DBDefinitions.seed" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.seed.is_sqlalchemy_model">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.seed.</span></span><span class="sig-name descname"><span class="pre">is_sqlalchemy_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cls</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/seed.html#is_sqlalchemy_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.seed.is_sqlalchemy_model" title="Link to this definition">¶</a></dt>
+<dd><p>Return True only for SQLAlchemy mapped model classes.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.seed.get_demodata">
+<span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.seed.</span></span><span class="sig-name descname"><span class="pre">get_demodata</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#src.DBDefinitions.seed.get_demodata" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="src.DBDefinitions.seed.init_database_data">
+<span class="property"><span class="k"><span class="pre">async</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">src.DBDefinitions.seed.</span></span><span class="sig-name descname"><span class="pre">init_database_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw_session_factory</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">get_demodata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;function</span> <span class="pre">&lt;lambda&gt;&gt;</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/src/DBDefinitions/seed.html#init_database_data"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#src.DBDefinitions.seed.init_database_data" title="Link to this definition">¶</a></dt>
+<dd><p>Idempotent seed hook for application startup.</p>
+<p>Keep this function small and explicit. It is called once from
+DatabaseRuntime.start(), after metadata.create_all().</p>
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="src.DBDefinitions.Domain_Events.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">src.DBDefinitions.Domain_Events package</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="src.AgentDefinitions.Toolsets.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">src.AgentDefinitions.Toolsets package</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, velkayolanda
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">src.DBDefinitions package</a><ul>
+<li><a class="reference internal" href="#src.DBDefinitions.BaseDBModel"><code class="docutils literal notranslate"><span class="pre">BaseDBModel</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.IDType"><code class="docutils literal notranslate"><span class="pre">IDType</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.UUIDColumn"><code class="docutils literal notranslate"><span class="pre">UUIDColumn()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.UUIDFKey"><code class="docutils literal notranslate"><span class="pre">UUIDFKey()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventModel"><code class="docutils literal notranslate"><span class="pre">EventModel</span></code></a><ul>
+<li><a class="reference internal" href="#src.DBDefinitions.EventModel.path_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventModel.path_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventModel.parent_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventModel.parent_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventModel.parent_id_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventModel.parent_id_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventModel.children_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventModel.children_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventModel.duration"><code class="docutils literal notranslate"><span class="pre">EventModel.duration()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventModel.valid"><code class="docutils literal notranslate"><span class="pre">EventModel.valid()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventModel.type"><code class="docutils literal notranslate"><span class="pre">EventModel.type</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventModel.masterevent"><code class="docutils literal notranslate"><span class="pre">EventModel.masterevent</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventModel.subevents"><code class="docutils literal notranslate"><span class="pre">EventModel.subevents</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventModel.user_invitations"><code class="docutils literal notranslate"><span class="pre">EventModel.user_invitations</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventInvitationModel"><code class="docutils literal notranslate"><span class="pre">EventInvitationModel</span></code></a><ul>
+<li><a class="reference internal" href="#src.DBDefinitions.EventInvitationModel.event"><code class="docutils literal notranslate"><span class="pre">EventInvitationModel.event</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventTypeModel"><code class="docutils literal notranslate"><span class="pre">EventTypeModel</span></code></a><ul>
+<li><a class="reference internal" href="#src.DBDefinitions.EventTypeModel.path_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.path_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventTypeModel.parent_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.parent_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventTypeModel.parent_id_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.parent_id_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventTypeModel.children_attribute_name"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.children_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventTypeModel.parent"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.parent</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventTypeModel.children"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.children</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EventTypeModel.events"><code class="docutils literal notranslate"><span class="pre">EventTypeModel.events</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#src.DBDefinitions.PersonalDataModel"><code class="docutils literal notranslate"><span class="pre">PersonalDataModel</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EducationTypeModel"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel</span></code></a><ul>
+<li><a class="reference internal" href="#src.DBDefinitions.EducationTypeModel.path_attribute_name"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel.path_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EducationTypeModel.parent_attribute_name"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel.parent_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EducationTypeModel.parent_id_attribute_name"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel.parent_id_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EducationTypeModel.children_attribute_name"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel.children_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EducationTypeModel.parent"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel.parent</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EducationTypeModel.children"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel.children</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EducationTypeModel.educations"><code class="docutils literal notranslate"><span class="pre">EducationTypeModel.educations</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#src.DBDefinitions.EducationModel"><code class="docutils literal notranslate"><span class="pre">EducationModel</span></code></a><ul>
+<li><a class="reference internal" href="#src.DBDefinitions.EducationModel.type"><code class="docutils literal notranslate"><span class="pre">EducationModel.type</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#src.DBDefinitions.CertificateTypeModel"><code class="docutils literal notranslate"><span class="pre">CertificateTypeModel</span></code></a><ul>
+<li><a class="reference internal" href="#src.DBDefinitions.CertificateTypeModel.path_attribute_name"><code class="docutils literal notranslate"><span class="pre">CertificateTypeModel.path_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.CertificateTypeModel.parent_attribute_name"><code class="docutils literal notranslate"><span class="pre">CertificateTypeModel.parent_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.CertificateTypeModel.parent_id_attribute_name"><code class="docutils literal notranslate"><span class="pre">CertificateTypeModel.parent_id_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.CertificateTypeModel.children_attribute_name"><code class="docutils literal notranslate"><span class="pre">CertificateTypeModel.children_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.CertificateTypeModel.master_certificate_type"><code class="docutils literal notranslate"><span class="pre">CertificateTypeModel.master_certificate_type</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.CertificateTypeModel.sub_certificate_types"><code class="docutils literal notranslate"><span class="pre">CertificateTypeModel.sub_certificate_types</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#src.DBDefinitions.UserCertificateModel"><code class="docutils literal notranslate"><span class="pre">UserCertificateModel</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.ContactModel"><code class="docutils literal notranslate"><span class="pre">ContactModel</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.ContactTypeModel"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel</span></code></a><ul>
+<li><a class="reference internal" href="#src.DBDefinitions.ContactTypeModel.path_attribute_name"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.path_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.ContactTypeModel.parent_attribute_name"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.parent_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.ContactTypeModel.parent_id_attribute_name"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.parent_id_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.ContactTypeModel.children_attribute_name"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.children_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.ContactTypeModel.parent"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.parent</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.ContactTypeModel.children"><code class="docutils literal notranslate"><span class="pre">ContactTypeModel.children</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#src.DBDefinitions.EmploymentModel"><code class="docutils literal notranslate"><span class="pre">EmploymentModel</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EmploymentTypeModel"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel</span></code></a><ul>
+<li><a class="reference internal" href="#src.DBDefinitions.EmploymentTypeModel.path_attribute_name"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.path_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EmploymentTypeModel.parent_attribute_name"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.parent_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EmploymentTypeModel.parent_id_attribute_name"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.parent_id_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EmploymentTypeModel.children_attribute_name"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.children_attribute_name</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EmploymentTypeModel.parent"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.parent</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.EmploymentTypeModel.children"><code class="docutils literal notranslate"><span class="pre">EmploymentTypeModel.children</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#src.DBDefinitions.startEngine"><code class="docutils literal notranslate"><span class="pre">startEngine()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.ComposeConnectionString"><code class="docutils literal notranslate"><span class="pre">ComposeConnectionString()</span></code></a></li>
+<li><a class="reference internal" href="#subpackages">Subpackages</a></li>
+<li><a class="reference internal" href="#submodules">Submodules</a></li>
+<li><a class="reference internal" href="#module-src.DBDefinitions.BaseModel">src.DBDefinitions.BaseModel module</a><ul>
+<li><a class="reference internal" href="#src.DBDefinitions.BaseModel.UUIDFKey"><code class="docutils literal notranslate"><span class="pre">UUIDFKey()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.BaseModel.UUIDColumn"><code class="docutils literal notranslate"><span class="pre">UUIDColumn()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.BaseModel.BaseDBModel"><code class="docutils literal notranslate"><span class="pre">BaseDBModel</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-src.DBDefinitions.main">src.DBDefinitions.main module</a><ul>
+<li><a class="reference internal" href="#src.DBDefinitions.main.CliError"><code class="docutils literal notranslate"><span class="pre">CliError</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.parse_payload"><code class="docutils literal notranslate"><span class="pre">parse_payload()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.json_default"><code class="docutils literal notranslate"><span class="pre">json_default()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.print_json"><code class="docutils literal notranslate"><span class="pre">print_json()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.normalize_name"><code class="docutils literal notranslate"><span class="pre">normalize_name()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.iter_mapped_classes"><code class="docutils literal notranslate"><span class="pre">iter_mapped_classes()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.build_entity_index"><code class="docutils literal notranslate"><span class="pre">build_entity_index()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.resolve_entity"><code class="docutils literal notranslate"><span class="pre">resolve_entity()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.get_column_names"><code class="docutils literal notranslate"><span class="pre">get_column_names()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.get_relationships"><code class="docutils literal notranslate"><span class="pre">get_relationships()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.coerce_column_value"><code class="docutils literal notranslate"><span class="pre">coerce_column_value()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.split_columns_and_relationships"><code class="docutils literal notranslate"><span class="pre">split_columns_and_relationships()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.build_instance"><code class="docutils literal notranslate"><span class="pre">build_instance()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.serialize_instance"><code class="docutils literal notranslate"><span class="pre">serialize_instance()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.get_primary_key_name"><code class="docutils literal notranslate"><span class="pre">get_primary_key_name()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.get_primary_key_value"><code class="docutils literal notranslate"><span class="pre">get_primary_key_value()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.parse_include"><code class="docutils literal notranslate"><span class="pre">parse_include()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.normalize_list_payload"><code class="docutils literal notranslate"><span class="pre">normalize_list_payload()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.op_create"><code class="docutils literal notranslate"><span class="pre">op_create()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.op_get"><code class="docutils literal notranslate"><span class="pre">op_get()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.op_list"><code class="docutils literal notranslate"><span class="pre">op_list()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.op_update"><code class="docutils literal notranslate"><span class="pre">op_update()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.op_delete"><code class="docutils literal notranslate"><span class="pre">op_delete()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.run_async"><code class="docutils literal notranslate"><span class="pre">run_async()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.create_arg_parser"><code class="docutils literal notranslate"><span class="pre">create_arg_parser()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.main.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-src.DBDefinitions.runtime">src.DBDefinitions.runtime module</a><ul>
+<li><a class="reference internal" href="#src.DBDefinitions.runtime.DatabaseSettings"><code class="docutils literal notranslate"><span class="pre">DatabaseSettings</span></code></a><ul>
+<li><a class="reference internal" href="#src.DBDefinitions.runtime.DatabaseSettings.connection_string"><code class="docutils literal notranslate"><span class="pre">DatabaseSettings.connection_string</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.runtime.DatabaseSettings.make_drop"><code class="docutils literal notranslate"><span class="pre">DatabaseSettings.make_drop</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.runtime.DatabaseSettings.make_up"><code class="docutils literal notranslate"><span class="pre">DatabaseSettings.make_up</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.runtime.DatabaseSettings.seed_data"><code class="docutils literal notranslate"><span class="pre">DatabaseSettings.seed_data</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#src.DBDefinitions.runtime.DatabaseRuntime"><code class="docutils literal notranslate"><span class="pre">DatabaseRuntime</span></code></a><ul>
+<li><a class="reference internal" href="#src.DBDefinitions.runtime.DatabaseRuntime.is_started"><code class="docutils literal notranslate"><span class="pre">DatabaseRuntime.is_started</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.runtime.DatabaseRuntime.session_maker"><code class="docutils literal notranslate"><span class="pre">DatabaseRuntime.session_maker</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.runtime.DatabaseRuntime.start"><code class="docutils literal notranslate"><span class="pre">DatabaseRuntime.start()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.runtime.DatabaseRuntime.session"><code class="docutils literal notranslate"><span class="pre">DatabaseRuntime.session()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.runtime.DatabaseRuntime.stop"><code class="docutils literal notranslate"><span class="pre">DatabaseRuntime.stop()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#src.DBDefinitions.runtime.Database"><code class="docutils literal notranslate"><span class="pre">Database</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#module-src.DBDefinitions.seed">src.DBDefinitions.seed module</a><ul>
+<li><a class="reference internal" href="#src.DBDefinitions.seed.is_sqlalchemy_model"><code class="docutils literal notranslate"><span class="pre">is_sqlalchemy_model()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.seed.get_demodata"><code class="docutils literal notranslate"><span class="pre">get_demodata()</span></code></a></li>
+<li><a class="reference internal" href="#src.DBDefinitions.seed.init_database_data"><code class="docutils literal notranslate"><span class="pre">init_database_data()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=d45e8c67"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

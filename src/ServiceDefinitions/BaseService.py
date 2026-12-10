@@ -105,9 +105,11 @@ class BaseService(typing.Generic[T]):
                 entity.lastchange = current.lastchange
         result = await loader.update(entity=entity, extraValues=extraValues)
         if result is None:
-            # IDLoader.update vraci None pri nesouhlasu lastchange nebo kdyz zaznam neexistuje;
-            # bez vyjimky by resolver vratil null misto typove UpdateError
-            raise ServiceExceptionWithCode('Entity was changed meanwhile or does not exist (lastchange mismatch)', code='cb30622e-9cfb-48b9-bda9-3099eb458311', location='Update')
+            raise ServiceExceptionWithCode(
+                'Entity was changed meanwhile or does not exist (lastchange mismatch)',
+                code='cb30622e-9cfb-48b9-bda9-3099eb458311',
+                location='Update',
+            )
         return result
 
     @classmethod
