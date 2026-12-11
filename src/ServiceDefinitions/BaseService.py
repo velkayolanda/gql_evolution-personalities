@@ -105,6 +105,20 @@ class BaseService(typing.Generic[T]):
                 entity.lastchange = current.lastchange
         result = await loader.update(entity=entity, extraValues=extraValues)
         if result is None:
+            db_model = getattr(cls, 'dbModel', None)
+            if db_model is not None:
+                # Fresh DB read (bypasses dataloader cache) to get conflict info
+                stmt = sqlalchemy.select(db_model).where(db_model.id == entity.id)
+                rows = await loader.execute_select(stmt)
+                if rows:
+                    current = rows[0]
+                    changedby = getattr(current, 'changedby_id', 'unknown')
+                    when = getattr(current, 'lastchange', 'unknown')
+                    raise ServiceExceptionWithCode(
+                        f'Record was already modified by user {changedby} at {when}',
+                        code='cb30622e-9cfb-48b9-bda9-3099eb458311',
+                        location='Update',
+                    )
             raise ServiceExceptionWithCode(
                 'Entity was changed meanwhile or does not exist (lastchange mismatch)',
                 code='cb30622e-9cfb-48b9-bda9-3099eb458311',
