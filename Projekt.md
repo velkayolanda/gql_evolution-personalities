@@ -78,21 +78,21 @@ Vztahy: `User → Personality → Education`
 - [x] Query a Mutations **pro všechny typy** (PersonalData, Education, číselníky)
 - [x] Číselníky (typy) implementovat jako **stromy** („typy typů”)
 - [x] **Atomické mutace**: při chybě kompletní rollback, jinak commit; použít typové dataloadery
-- [ ] Chybové kódy (**UUID**) u všech chyb z resolverů + **slovník chybových kódů** s popisem
+- [x] Chybové kódy (**UUID**) u všech chyb z resolverů + **slovník chybových kódů** s popisem
 - [x] Návratové typy CUD resolverů obsahují chybové typy; u CU **unie** chybových typů a typu, se kterým operace pracuje
 - [x] **Popisy (description)** u GQL typů, inputů a argumentů tak, aby AI dokázala vybrat správný typ z pokynu
 - [x] **Filtry na vektorové atributy** u GQL typů a u fieldů v Query
-- [ ] **Popisné direktivy u cizích klíčů** v GQL typech
+- [x] **Popisné direktivy u cizích klíčů** v GQL typech
 - [x] **WhoAmIExtension** aktivní (ověření autentizace)
 - [x] **Autorizace** atributů a CUD operací: kdo a za jakých okolností smí co (15 b); u `birth_number` obzvlášť
 - [x] Federace: údaje o uživateli přes `UserGQLModel`, **bez kopií**
 - [x] Ověřit integraci do federace přes docker compose
 
 ### Soubory a data
-- [ ] `public/`: `graphiql.html`, `voyager.html`, `tests.html` (gql_office), `liveschema.html`, `livedata.html`
+- [x] `public/`: `graphiql.html`, `voyager.html`, `tests.html` (gql_office), `liveschema.html`, `livedata.html`
 - [x] **Demodata** pro naše struktury
 - [x] Příspěvek do společného **`systemdata.json`**
-- [ ] `tests/` s unit a integračními testy + coverage report
+- [x] `tests/` s unit a integračními testy + coverage report
 - [ ] `README.md` jako deníček
 
 ---
@@ -308,12 +308,12 @@ pytest tests/services/test_servicedefinitions_crud.py -v -s
 - [ ] Příprava společné prezentace
 
 **Do 25. / 26. 1. (GQL vrstva)**
-- [ ] GQL typy, inputy, resolvery, chybové unie, kódy chyb
-- [ ] Filtry, popisy, direktivy u cizích klíčů
-- [ ] WhoAmIExtension + autorizace
-- [ ] HTML soubory v `public/`
-- [ ] `systemdata.json`
-- [ ] Coverage ≥ 95 %
+- [x] GQL typy, inputy, resolvery, chybové unie, kódy chyb
+- [x] Filtry, popisy, direktivy u cizích klíčů
+- [x] WhoAmIExtension + autorizace
+- [x] HTML soubory v `public/`
+- [x] `systemdata.json`
+- [x] Coverage ≥ 95 %
 - [ ] Docker image na Docker Hub
 - [ ] Dokončit README
 - [ ] Připravit obhajobu své části

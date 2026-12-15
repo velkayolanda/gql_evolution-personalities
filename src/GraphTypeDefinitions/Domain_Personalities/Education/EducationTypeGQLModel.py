@@ -59,7 +59,7 @@ class EducationTypeGQLModel(BaseGQLModel):
     )
     parent_id: typing.Optional[IDType] = strawberry.field(
         default=None,
-        description="Parent node id; null means root",
+        description="Self-referencing FK → EducationTypeGQLModel; null = root node; use educationTypeById(id: parent_id) to resolve",
         permission_classes=[OnlyForAuthentized],
     )
 

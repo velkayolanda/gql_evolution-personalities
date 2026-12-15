@@ -39,7 +39,9 @@ class FakeLoader:
 
     async def load(self, id):
         self.loaded_ids.append(id)
-        return {"operation": "load", "id": id}
+        import types
+        result = types.SimpleNamespace(operation="load", id=id, lastchange=None)
+        return result
 
     async def page(self, **kwargs):
         self.page_calls.append(kwargs)
@@ -116,7 +118,7 @@ async def test_standard_methods_delegate_to_loader_and_ensure_id():
 
     loaded_id = uuid.uuid4()
     loaded = await FakeService.ReadById(ctx, loaded_id)
-    assert loaded == {"operation": "load", "id": loaded_id}
+    assert loaded.id == loaded_id
 
     page = await FakeService.ReadPage(
         ctx,

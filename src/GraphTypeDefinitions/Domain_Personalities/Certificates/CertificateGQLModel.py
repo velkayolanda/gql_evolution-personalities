@@ -35,12 +35,12 @@ class CertificateGQLModel(BaseGQLModel):
 
     user_id: typing.Optional[IDType] = strawberry.field(
         default=None,
-        description='Reference to PersonalData (personal_data.id)',
+        description='FK → PersonalDataGQLModel; use personalDataById(id: user_id) to resolve the person',
         permission_classes=[OnlyForAuthentized],
     )
     certificate_id: typing.Optional[IDType] = strawberry.field(
         default=None,
-        description='Reference to CertificateTypeModel (certificate_types.id)',
+        description='FK → CertificateTypeGQLModel; use certificateTypeById(id: certificate_id) to resolve the certificate category',
         permission_classes=[OnlyForAuthentized],
     )
     issue_date: typing.Optional[datetime.date] = strawberry.field(

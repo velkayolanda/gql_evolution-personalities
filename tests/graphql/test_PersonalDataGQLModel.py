@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import uuid
 import pytest
 from tests.support.asserts import assert_insert, assert_update, assert_delete, assert_same
+from tests.support.explicit_fixtures import explicit_permission_response
 
 
 async def personal_data_insert(SchemaExecutor, CreateMutation, variables):
@@ -19,22 +21,26 @@ async def personal_data_delete(SchemaExecutor, CreateMutation, variables):
     return await SchemaExecutor(query=query, variable_values=variables)
 
 
-@pytest.mark.asyncio
-async def test_personal_data_insert(SchemaExecutor, CreateMutation, RolePermissionSchemaExtensionOverride):
-    personal_data = {
+def _base_personal_data():
+    return {
+        "userId": str(uuid.uuid4()),
+        "rbacobjectId": str(uuid.uuid4()),
         "citizenship": "CZ",
         "birthPlace": "Praha",
     }
-    result = await personal_data_insert(SchemaExecutor, CreateMutation, personal_data)
+
+
+@pytest.mark.asyncio
+async def test_personal_data_insert(SchemaExecutor, CreateMutation, RolePermissionSchemaExtensionOverride):
+    RolePermissionSchemaExtensionOverride.set_response(explicit_permission_response("administrátor"))
+    result = await personal_data_insert(SchemaExecutor, CreateMutation, _base_personal_data())
     assert_insert(result)
 
 
 @pytest.mark.asyncio
 async def test_personal_data_update(SchemaExecutor, CreateMutation, RolePermissionSchemaExtensionOverride):
-    personal_data = {
-        "citizenship": "CZ",
-        "birthPlace": "Praha",
-    }
+    RolePermissionSchemaExtensionOverride.set_response(explicit_permission_response("administrátor"))
+    personal_data = _base_personal_data()
     delta = {"citizenship": "SK"}
 
     result = await personal_data_insert(SchemaExecutor, CreateMutation, personal_data)
@@ -48,10 +54,9 @@ async def test_personal_data_update(SchemaExecutor, CreateMutation, RolePermissi
 
 @pytest.mark.asyncio
 async def test_personal_data_delete(SchemaExecutor, CreateMutation, RolePermissionSchemaExtensionOverride):
-    personal_data = {
-        "citizenship": "CZ",
-        "birthPlace": "Praha",
-    }
+    RolePermissionSchemaExtensionOverride.set_response(explicit_permission_response("administrátor"))
+    personal_data = _base_personal_data()
+
     result = await personal_data_insert(SchemaExecutor, CreateMutation, personal_data)
     inserted = assert_insert(result)
 
