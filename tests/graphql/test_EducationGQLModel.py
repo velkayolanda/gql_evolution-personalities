@@ -1,7 +1,14 @@
 from __future__ import annotations
 
+import uuid
 import pytest
 from tests.support.asserts import assert_insert, assert_update, assert_delete, assert_same
+from tests.support.explicit_fixtures import explicit_permission_response
+
+
+async def personal_data_insert(SchemaExecutor, CreateMutation, variables):
+    query = CreateMutation("personalDataInsert")
+    return await SchemaExecutor(query=query, variable_values=variables)
 
 
 async def education_insert(SchemaExecutor, CreateMutation, variables):
@@ -19,9 +26,19 @@ async def education_delete(SchemaExecutor, CreateMutation, variables):
     return await SchemaExecutor(query=query, variable_values=variables)
 
 
+async def _create_personal_data(SchemaExecutor, CreateMutation, RolePermissionSchemaExtensionOverride):
+    RolePermissionSchemaExtensionOverride.set_response(explicit_permission_response("administrátor"))
+    pd_result = await personal_data_insert(
+        SchemaExecutor, CreateMutation, {"userId": str(uuid.uuid4()), "rbacobjectId": str(uuid.uuid4()), "citizenship": "CZ"}
+    )
+    return assert_insert(pd_result)
+
+
 @pytest.mark.asyncio
 async def test_education_insert(SchemaExecutor, CreateMutation, RolePermissionSchemaExtensionOverride):
+    pd = await _create_personal_data(SchemaExecutor, CreateMutation, RolePermissionSchemaExtensionOverride)
     education = {
+        "personalityId": pd["id"],
         "institutionName": "Test University",
         "degree": "Bc.",
     }
@@ -31,7 +48,9 @@ async def test_education_insert(SchemaExecutor, CreateMutation, RolePermissionSc
 
 @pytest.mark.asyncio
 async def test_education_update(SchemaExecutor, CreateMutation, RolePermissionSchemaExtensionOverride):
+    pd = await _create_personal_data(SchemaExecutor, CreateMutation, RolePermissionSchemaExtensionOverride)
     education = {
+        "personalityId": pd["id"],
         "institutionName": "Test University",
         "degree": "Bc.",
     }
@@ -48,7 +67,9 @@ async def test_education_update(SchemaExecutor, CreateMutation, RolePermissionSc
 
 @pytest.mark.asyncio
 async def test_education_delete(SchemaExecutor, CreateMutation, RolePermissionSchemaExtensionOverride):
+    pd = await _create_personal_data(SchemaExecutor, CreateMutation, RolePermissionSchemaExtensionOverride)
     education = {
+        "personalityId": pd["id"],
         "institutionName": "Test University",
         "degree": "Bc.",
     }

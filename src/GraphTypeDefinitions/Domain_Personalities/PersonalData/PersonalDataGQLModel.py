@@ -5,6 +5,7 @@ import strawberry
 from uoishelpers.gqlpermissions import OnlyForAuthentized
 from uoishelpers.gqlpermissions.LoadDataExtension import LoadDataExtension
 from uoishelpers.gqlpermissions.RbacProviderExtension import RbacProviderExtension
+from uoishelpers.gqlpermissions.RbacInsertProviderExtension import RbacInsertProviderExtension
 from uoishelpers.gqlpermissions.UserAccessControlExtension import UserAccessControlExtension
 from uoishelpers.gqlpermissions.UserRoleProviderExtension import UserRoleProviderExtension
 from uoishelpers.resolvers import (
@@ -34,7 +35,7 @@ class PersonalDataGQLModel(BaseGQLModel):
 
     user_id: typing.Optional[IDType] = strawberry.field(
         default=None,
-        description='Federation reference to UserGQLModel',
+        description='Federation FK → UserGQLModel (external service); use userById(id: user_id) to resolve the user',
         permission_classes=[OnlyForAuthentized],
     )
     # birth_number is sensitive; full authorization enforcement added in the permission class below
@@ -103,8 +104,8 @@ class PersonalDataInsertGQLModel(InputModelMixin):
     personal_title: typing.Optional[str] = strawberry.field(description='Personal title', default=None)
     note: typing.Optional[str] = strawberry.field(description='Note', default=None)
     id: typing.Optional[IDType] = strawberry.field(description='Explicit id (optional)', default=None)
+    rbacobject_id: IDType = strawberry.field(description='RBAC group id that owns this record; use the user\'s own id or a dedicated group UUID')
     createdby_id: strawberry.Private[IDType] = None
-    rbacobject_id: strawberry.Private[IDType] = None
 
 
 @strawberry.input(description='Input for updating a PersonalData record')
@@ -135,12 +136,11 @@ class PersonalDataMutation:
         extensions=[
             UserAccessControlExtension[InsertError, PersonalDataGQLModel](roles=['administrátor', 'studijní administrátor', 'zpracovatel gdpr']),
             UserRoleProviderExtension[InsertError, PersonalDataGQLModel](),
-            RbacProviderExtension[InsertError, PersonalDataGQLModel](),
-            LoadDataExtension[InsertError, PersonalDataGQLModel](getLoader=PersonalDataGQLModel.getLoader, primary_key_name='user_id'),
+            RbacInsertProviderExtension(),
         ],
     )
     async def personal_data_insert(
-        self, info: ApplicationInfo, personal_data: PersonalDataInsertGQLModel, db_row: typing.Any, rbacobject_id: IDType, user_roles: typing.List[dict]
+        self, info: ApplicationInfo, personal_data: PersonalDataInsertGQLModel, rbacobject_id: IDType, user_roles: typing.List[dict]
     ) -> typing.Union[PersonalDataGQLModel, InsertError[PersonalDataGQLModel]]:
         personal_data.rbacobject_id = rbacobject_id
         service = info.ServiceCtx.Services.PersonalDataService

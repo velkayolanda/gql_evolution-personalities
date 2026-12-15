@@ -12,6 +12,7 @@ from uoishelpers.resolvers import (
     InsertError,
     InputModelMixin,
     PageResolver,
+    ScalarResolver,
     UpdateError,
     createInputs2,
 )
@@ -19,11 +20,13 @@ from uoishelpers.resolvers import (
 from src.GraphTypeDefinitions.ApplicationInfo import ApplicationInfo
 from src.GraphTypeDefinitions.BaseGQLModel import BaseGQLModel, IDType
 from src.GraphTypeDefinitions.Domain_Personalities.PersonalData.PersonalDataGQLModel import PersonalDataGQLModel
+from src.GraphTypeDefinitions.Domain_Personalities.Education.EducationTypeGQLModel import EducationTypeGQLModel
 
 
 @createInputs2
 class EducationInputFilter:
     personality_id: IDType
+    type_id: IDType
     degree: str
     graduated: bool
     id: IDType
@@ -35,8 +38,18 @@ class EducationGQLModel(BaseGQLModel):
 
     personality_id: typing.Optional[IDType] = strawberry.field(
         default=None,
-        description='Reference to the person (PersonalData / personality)',
+        description='FK → PersonalDataGQLModel; use personalDataById(id: personality_id) to resolve the person',
         permission_classes=[OnlyForAuthentized],
+    )
+    type_id: typing.Optional[IDType] = strawberry.field(
+        default=None,
+        description='FK → EducationTypeGQLModel; use educationTypeById(id: type_id) to resolve the education category (Bc., Ing., PhD., …)',
+        permission_classes=[OnlyForAuthentized],
+    )
+    type: typing.Optional[EducationTypeGQLModel] = strawberry.field(
+        description='Education type category resolved from type_id → EducationTypeGQLModel',
+        permission_classes=[OnlyForAuthentized],
+        resolver=ScalarResolver[EducationTypeGQLModel](fkey_field_name='type_id'),
     )
     institution_name: typing.Optional[str] = strawberry.field(
         default=None,
@@ -93,7 +106,8 @@ class EducationQuery:
 class EducationInsertGQLModel(InputModelMixin):
     getLoader = EducationGQLModel.getLoader
 
-    personality_id: typing.Optional[IDType] = strawberry.field(description='Reference to the person (personality)', default=None)
+    personality_id: typing.Optional[IDType] = strawberry.field(description='FK → PersonalDataGQLModel', default=None)
+    type_id: typing.Optional[IDType] = strawberry.field(description='FK → EducationTypeGQLModel', default=None)
     institution_name: typing.Optional[str] = strawberry.field(description='Name of the school or institution', default=None)
     study_program: typing.Optional[str] = strawberry.field(description='Study programme or field of study', default=None)
     degree: typing.Optional[str] = strawberry.field(description='Academic degree or qualification', default=None)
@@ -110,6 +124,7 @@ class EducationInsertGQLModel(InputModelMixin):
 class EducationUpdateGQLModel:
     id: IDType = strawberry.field(description='Id of the record to update')
     lastchange: typing.Optional[datetime.datetime] = strawberry.field(description='Optimistic locking timestamp; if omitted the server uses the current DB value', default=None)
+    type_id: typing.Optional[IDType] = strawberry.field(description='FK → EducationTypeGQLModel', default=strawberry.UNSET)
     institution_name: typing.Optional[str] = strawberry.field(description='Name of the school or institution', default=strawberry.UNSET)
     study_program: typing.Optional[str] = strawberry.field(description='Study programme or field of study', default=strawberry.UNSET)
     degree: typing.Optional[str] = strawberry.field(description='Academic degree or qualification', default=strawberry.UNSET)

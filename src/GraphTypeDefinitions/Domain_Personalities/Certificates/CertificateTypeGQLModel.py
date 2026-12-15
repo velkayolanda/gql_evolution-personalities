@@ -64,7 +64,7 @@ class CertificateTypeGQLModel(BaseGQLModel):
     )
     master_certificate_type_id: typing.Optional[IDType] = strawberry.field(
         default=None,
-        description="Parent node id; null means root",
+        description="Self-referencing FK → CertificateTypeGQLModel; null = root node; use certificateTypeById(id: master_certificate_type_id) to resolve",
         permission_classes=[OnlyForAuthentized],
     )
 
