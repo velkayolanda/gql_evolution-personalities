@@ -367,10 +367,10 @@ async def test_seed_imports_demo_data_once(session_maker, monkeypatch):
     monkeypatch.setenv("DEMODATA", "True")
     data = load_systemdata()
 
-    async with session_maker() as session:
-        await init_database_data(session)
-        await init_database_data(session)
+    await init_database_data(session_maker)
+    await init_database_data(session_maker)
 
+    async with session_maker() as session:
         for model in (ContactTypeModel, EmploymentTypeModel, ContactModel, EmploymentModel):
             assert await count_rows(session, model) == len(data[model.__tablename__])
 
@@ -383,9 +383,9 @@ async def test_seed_without_demodata_imports_only_catalogs(session_maker, monkey
     monkeypatch.delenv("DEMODATA", raising=False)
     data = load_systemdata()
 
-    async with session_maker() as session:
-        await init_database_data(session)
+    await init_database_data(session_maker)
 
+    async with session_maker() as session:
         assert await count_rows(session, ContactTypeModel) == len(data["contacttypes"])
         assert await count_rows(session, EmploymentTypeModel) == len(data["employmenttypes"])
         assert await count_rows(session, ContactModel) == 0

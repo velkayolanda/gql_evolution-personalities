@@ -140,11 +140,11 @@ class BaseService(typing.Generic[T]):
         return await loader.delete(entity.id)
 
     @classmethod
-    async def ExecuteServiceMethod(cls, coroutine, *, Error, OK=lambda result: result):
+    async def ExecuteServiceMethod(cls, coroutine, *, Error, OK=lambda result: result, allow_none: bool = False):
         result = None
         try:
             result = await coroutine
-            if result is None:
+            if result is None and not allow_none:
                 return await cls.call_error_callback(
                     Error,
                     msg="Record not found or optimistic lock mismatch (lastchange)",

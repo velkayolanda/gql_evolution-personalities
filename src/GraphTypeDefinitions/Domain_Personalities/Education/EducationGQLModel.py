@@ -219,4 +219,5 @@ class EducationMutation:
                 _entity=EducationGQLModel.from_dataclass(db_row),
             ),
             OK=lambda result: None,
+                allow_none=True,
         )

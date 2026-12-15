@@ -221,4 +221,5 @@ class EventMutation:
             service.Delete(ctx=info.ServiceCtx, entity=event),
             Error=service.CreateErrorCallback(ErrorClass=DeleteError[EventGQLModel], code='4e9caf74-4dce-4c11-bfe3-278f822c217c', location='event_delete', _input=event, _entity=EventGQLModel.from_dataclass(db_row)),
             OK=lambda result: None,
+                allow_none=True,
         )
