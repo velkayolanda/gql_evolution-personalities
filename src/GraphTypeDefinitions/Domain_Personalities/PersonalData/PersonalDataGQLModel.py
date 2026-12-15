@@ -205,4 +205,5 @@ class PersonalDataMutation:
                 _entity=PersonalDataGQLModel.from_dataclass(db_row),
             ),
             OK=lambda result: None,
+                allow_none=True,
         )

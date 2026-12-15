@@ -170,4 +170,5 @@ class ContactTypeMutation:
             service.Delete(ctx=info.ServiceCtx, entity=contact_type),
             Error=service.CreateErrorCallback(ErrorClass=DeleteError[ContactTypeGQLModel], code='bb6f89e0-f8c5-47bb-9d93-e1c52a7e3de4', location='contact_type_delete', _input=contact_type, _entity=ContactTypeGQLModel.from_dataclass(db_row)),
             OK=lambda result: None,
+                allow_none=True,
         )

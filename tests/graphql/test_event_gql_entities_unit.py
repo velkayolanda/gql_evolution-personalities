@@ -35,7 +35,7 @@ class FakeExecutableService:
         self.calls: list[tuple[str, object, object]] = []
         self.error_callbacks: list[dict] = []
 
-    async def ExecuteServiceMethod(self, service_method, *, Error, OK):
+    async def ExecuteServiceMethod(self, service_method, *, Error, OK, allow_none=False):
         result = await service_method
         return OK(result)
 

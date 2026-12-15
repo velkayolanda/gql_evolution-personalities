@@ -170,4 +170,5 @@ class EmploymentTypeMutation:
             service.Delete(ctx=info.ServiceCtx, entity=employment_type),
             Error=service.CreateErrorCallback(ErrorClass=DeleteError[EmploymentTypeGQLModel], code='bf188993-e6a2-4b56-bb2b-dbeb28d5be5a', location='employment_type_delete', _input=employment_type, _entity=EmploymentTypeGQLModel.from_dataclass(db_row)),
             OK=lambda result: None,
+                allow_none=True,
         )

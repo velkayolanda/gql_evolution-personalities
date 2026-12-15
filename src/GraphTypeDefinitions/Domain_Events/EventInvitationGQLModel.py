@@ -139,4 +139,5 @@ class EventInvitationMutation:
             service.DeleteByOrganizer(ctx=info.ServiceCtx, entity=invitation),
             Error=service.CreateErrorCallback(ErrorClass=DeleteError[EventInvitationGQLModel], code='ae30e32b-94ec-4d59-9c1e-7eca3b75701e', location='event_invitation_delete', _input=invitation, _entity=EventInvitationGQLModel.from_dataclass(db_row)),
             OK=lambda result: None,
+                allow_none=True,
         )
