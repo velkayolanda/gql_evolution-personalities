@@ -308,12 +308,12 @@ pytest tests/services/test_servicedefinitions_crud.py -v -s
 - [ ] Příprava společné prezentace
 
 **Do 25. / 26. 1. (GQL vrstva)**
-- [ ] GQL typy, inputy, resolvery, chybové unie, kódy chyb
-- [ ] Filtry, popisy, direktivy u cizích klíčů
-- [ ] WhoAmIExtension + autorizace
-- [ ] HTML soubory v `public/`
-- [ ] `systemdata.json`
-- [ ] Coverage ≥ 95 %
+- [x] GQL typy, inputy, resolvery, chybové unie, kódy chyb
+- [x] Filtry, popisy, direktivy u cizích klíčů
+- [x] WhoAmIExtension + autorizace
+- [x] HTML soubory v `public/`
+- [x] `systemdata.json`
+- [x] Coverage ≥ 95 %
 - [ ] Docker image na Docker Hub
 - [ ] Dokončit README
 - [ ] Připravit obhajobu své části
